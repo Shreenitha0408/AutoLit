@@ -1,0 +1,77 @@
+{
+  "topic": "saliency and attribution methods for explaining deep image classifiers",
+  "status": "DRAFT - compiled from well-known papers and checked against arXiv; review and edit before reporting results",
+  "criterion": "A paper is relevant if a researcher writing a survey on this topic would be expected to cite and discuss it. Restricted to arXiv papers because arXiv is the search backend.",
+  "relevant": [
+    {
+      "arxiv_id": "1610.02391",
+      "title": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization",
+      "year": 2016
+    },
+    {
+      "arxiv_id": "1703.01365",
+      "title": "Axiomatic Attribution for Deep Networks",
+      "year": 2017
+    },
+    {
+      "arxiv_id": "1312.6034",
+      "title": "Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps",
+      "year": 2013
+    },
+    {
+      "arxiv_id": "1810.03292",
+      "title": "Sanity Checks for Saliency Maps",
+      "year": 2018
+    },
+    {
+      "arxiv_id": "1706.03825",
+      "title": "SmoothGrad: removing noise by adding noise",
+      "year": 2017
+    },
+    {
+      "arxiv_id": "1705.07874",
+      "title": "A Unified Approach to Interpreting Model Predictions",
+      "year": 2017
+    },
+    {
+      "arxiv_id": "1602.04938",
+      "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+      "year": 2016
+    },
+    {
+      "arxiv_id": "1710.11063",
+      "title": "Grad-CAM++: Improved Visual Explanations for Deep Convolutional Networks",
+      "year": 2017
+    },
+    {
+      "arxiv_id": "1704.02685",
+      "title": "Learning Important Features Through Propagating Activation Differences",
+      "year": 2017
+    },
+    {
+      "arxiv_id": "1311.2901",
+      "title": "Visualizing and Understanding Convolutional Networks",
+      "year": 2013
+    },
+    {
+      "arxiv_id": "1806.07421",
+      "title": "RISE: Randomized Input Sampling for Explanation of Black-box Models",
+      "year": 2018
+    },
+    {
+      "arxiv_id": "1806.10758",
+      "title": "A Benchmark for Interpretability Methods in Deep Neural Networks",
+      "year": 2018
+    },
+    {
+      "arxiv_id": "1910.01279",
+      "title": "Score-CAM: Score-Weighted Visual Explanations for Convolutional Neural Networks",
+      "year": 2019
+    },
+    {
+      "arxiv_id": "1412.6806",
+      "title": "Striving for Simplicity: The All Convolutional Net",
+      "year": 2014
+    }
+  ]
+}

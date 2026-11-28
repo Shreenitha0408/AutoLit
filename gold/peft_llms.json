@@ -1,0 +1,97 @@
+{
+  "topic": "efficient fine-tuning methods for large language models",
+  "status": "DRAFT - compiled from well-known papers and checked against arXiv; review and edit before reporting results",
+  "criterion": "A paper is relevant if a researcher writing a survey on this topic would be expected to cite and discuss it. Restricted to arXiv papers because arXiv is the search backend.",
+  "relevant": [
+    {
+      "arxiv_id": "1902.00751",
+      "title": "Parameter-Efficient Transfer Learning for NLP",
+      "year": 2019
+    },
+    {
+      "arxiv_id": "2101.00190",
+      "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+      "year": 2021
+    },
+    {
+      "arxiv_id": "2104.08691",
+      "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+      "year": 2021
+    },
+    {
+      "arxiv_id": "2106.09685",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "year": 2021
+    },
+    {
+      "arxiv_id": "2106.10199",
+      "title": "BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models",
+      "year": 2021
+    },
+    {
+      "arxiv_id": "2110.07602",
+      "title": "P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks",
+      "year": 2021
+    },
+    {
+      "arxiv_id": "2103.10385",
+      "title": "GPT Understands, Too",
+      "year": 2021
+    },
+    {
+      "arxiv_id": "2110.04366",
+      "title": "Towards a Unified View of Parameter-Efficient Transfer Learning",
+      "year": 2021
+    },
+    {
+      "arxiv_id": "2205.05638",
+      "title": "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning",
+      "year": 2022
+    },
+    {
+      "arxiv_id": "2303.10512",
+      "title": "AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2305.14314",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2402.09353",
+      "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2303.15647",
+      "title": "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2403.14608",
+      "title": "Parameter-Efficient Fine-Tuning for Large Models: A Comprehensive Survey",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2005.00247",
+      "title": "AdapterFusion: Non-Destructive Task Composition for Transfer Learning",
+      "year": 2020
+    },
+    {
+      "arxiv_id": "2402.12354",
+      "title": "LoRA+: Efficient Low Rank Adaptation of Large Models",
+      "year": 2024
+    },
+    {
+      "arxiv_id": "2310.11454",
+      "title": "VeRA: Vector-based Random Matrix Adaptation",
+      "year": 2023
+    },
+    {
+      "arxiv_id": "2404.02948",
+      "title": "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models",
+      "year": 2024
+    }
+  ]
+}

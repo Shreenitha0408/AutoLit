@@ -1,0 +1,384 @@
+[
+  {
+    "topic": "efficient fine-tuning methods for large language models",
+    "gold_size": 18,
+    "queries_generic": [
+      "efficient fine-tuning methods for large language models",
+      "\"parameter-efficient fine-tuning\"",
+      "\"low-rank adaptation\"",
+      "\"adapter modules\"",
+      "\"prompt tuning\"",
+      "\"prefix tuning\"",
+      "\"bias tuning\""
+    ],
+    "queries_full": [
+      "efficient fine-tuning methods for large language models",
+      "\"parameter-efficient fine-tuning\"",
+      "\"low-rank adaptation\"",
+      "\"adapter modules\"",
+      "\"prompt tuning\"",
+      "\"prefix tuning\"",
+      "\"bias tuning\"",
+      "LoRA",
+      "\"Prefix Tuning\"",
+      "\"Adapter Fusion\"",
+      "QLoRA"
+    ],
+    "results": {
+      "A arxiv_native": {
+        "pool_size": 100,
+        "pool_recall": 0.0,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "B +pool+hybrid_rerank": {
+        "pool_size": 147,
+        "pool_recall": 0.056,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "C +query_expansion": {
+        "pool_size": 823,
+        "pool_recall": 0.667,
+        "MAP@20": 0.006,
+        "P@10": 0.1,
+        "R@10": 0.056,
+        "nDCG@10": 0.066,
+        "P@20": 0.05,
+        "R@20": 0.056,
+        "nDCG@20": 0.046
+      },
+      "D +llm_rerank": {
+        "pool_size": 823,
+        "pool_recall": 0.667,
+        "MAP@20": 0.007,
+        "P@10": 0.1,
+        "R@10": 0.056,
+        "nDCG@10": 0.069,
+        "P@20": 0.05,
+        "R@20": 0.056,
+        "nDCG@20": 0.048
+      },
+      "E +named_methods (full)": {
+        "pool_size": 1195,
+        "pool_recall": 0.722,
+        "MAP@20": 0.011,
+        "P@10": 0.1,
+        "R@10": 0.056,
+        "nDCG@10": 0.085,
+        "P@20": 0.05,
+        "R@20": 0.056,
+        "nDCG@20": 0.059
+      },
+      "F full, w_recency=0": {
+        "pool_size": 1195,
+        "pool_recall": 0.722,
+        "MAP@20": 0.007,
+        "P@10": 0.1,
+        "R@10": 0.056,
+        "nDCG@10": 0.069,
+        "P@20": 0.05,
+        "R@20": 0.056,
+        "nDCG@20": 0.048
+      }
+    },
+    "full_top20_hits": [
+      "arxiv:2303.15647"
+    ],
+    "gold_not_in_full_pool": [
+      "arxiv:2005.00247",
+      "arxiv:2103.10385",
+      "arxiv:2310.11454",
+      "arxiv:2402.12354",
+      "arxiv:2403.14608"
+    ],
+    "full_top20": [
+      "arxiv:2604.13368",
+      "arxiv:2411.09539",
+      "arxiv:2407.13906",
+      "arxiv:2401.16405",
+      "arxiv:2303.15647",
+      "arxiv:2504.14117",
+      "arxiv:2311.13126",
+      "arxiv:2405.13181",
+      "arxiv:2512.22337",
+      "arxiv:2505.20154",
+      "arxiv:2004.14129",
+      "arxiv:2410.08598",
+      "arxiv:2505.02795",
+      "arxiv:2411.04358",
+      "arxiv:2406.05130",
+      "arxiv:2509.03057",
+      "arxiv:2309.12109",
+      "arxiv:2405.00201",
+      "arxiv:2410.10075",
+      "arxiv:2312.12148"
+    ]
+  },
+  {
+    "topic": "detecting and mitigating hallucinations in large language models",
+    "gold_size": 14,
+    "queries_generic": [
+      "detecting and mitigating hallucinations in large language models",
+      "\"hallucination detection\" methods",
+      "\"hallucination mitigation\" strategies",
+      "\"LLM truthfulness\" assessment",
+      "\"confidence calibration\" methods",
+      "\"self-consistency\" verification",
+      "\"knowledge grounding\" techniques"
+    ],
+    "queries_full": [
+      "detecting and mitigating hallucinations in large language models",
+      "\"hallucination detection\" methods",
+      "\"hallucination mitigation\" strategies",
+      "\"LLM truthfulness\" assessment",
+      "\"confidence calibration\" methods",
+      "\"self-consistency\" verification",
+      "\"knowledge grounding\" techniques",
+      "FactCC",
+      "SelfCheckGPT",
+      "TruthfulQA",
+      "RAG"
+    ],
+    "results": {
+      "A arxiv_native": {
+        "pool_size": 100,
+        "pool_recall": 0.071,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "B +pool+hybrid_rerank": {
+        "pool_size": 111,
+        "pool_recall": 0.071,
+        "MAP@20": 0.018,
+        "P@10": 0.1,
+        "R@10": 0.071,
+        "nDCG@10": 0.095,
+        "P@20": 0.05,
+        "R@20": 0.071,
+        "nDCG@20": 0.077
+      },
+      "C +query_expansion": {
+        "pool_size": 571,
+        "pool_recall": 0.143,
+        "MAP@20": 0.004,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.05,
+        "R@20": 0.071,
+        "nDCG@20": 0.041
+      },
+      "D +llm_rerank": {
+        "pool_size": 571,
+        "pool_recall": 0.143,
+        "MAP@20": 0.004,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.05,
+        "R@20": 0.071,
+        "nDCG@20": 0.044
+      },
+      "E +named_methods (full)": {
+        "pool_size": 840,
+        "pool_recall": 0.357,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "F full, w_recency=0": {
+        "pool_size": 840,
+        "pool_recall": 0.357,
+        "MAP@20": 0.012,
+        "P@10": 0.1,
+        "R@10": 0.071,
+        "nDCG@10": 0.078,
+        "P@20": 0.05,
+        "R@20": 0.071,
+        "nDCG@20": 0.063
+      }
+    },
+    "full_top20_hits": [],
+    "gold_not_in_full_pool": [
+      "arxiv:2202.03629",
+      "arxiv:2207.05221",
+      "arxiv:2212.03827",
+      "arxiv:2302.09664",
+      "arxiv:2304.13734",
+      "arxiv:2305.11747",
+      "arxiv:2305.14251",
+      "arxiv:2309.11495",
+      "arxiv:2401.01313"
+    ],
+    "full_top20": [
+      "arxiv:2407.07071",
+      "arxiv:2503.19482",
+      "arxiv:2403.06448",
+      "arxiv:2508.01862",
+      "arxiv:2407.09417",
+      "arxiv:2605.02443",
+      "arxiv:2503.03032",
+      "arxiv:2503.14895",
+      "arxiv:2501.17295",
+      "arxiv:2605.14966",
+      "arxiv:2408.15533",
+      "arxiv:2503.07772",
+      "arxiv:2602.07253",
+      "arxiv:2509.11619",
+      "arxiv:2307.03987",
+      "arxiv:2402.10612",
+      "arxiv:2502.03799",
+      "arxiv:2601.05547",
+      "arxiv:2504.12137",
+      "arxiv:2611.22456"
+    ]
+  },
+  {
+    "topic": "saliency and attribution methods for explaining deep image classifiers",
+    "gold_size": 14,
+    "queries_generic": [
+      "saliency and attribution methods for explaining deep image classifiers",
+      "\"saliency map\" visualization",
+      "\"feature attribution\" methods",
+      "\"gradient-based\" explanation",
+      "\"perturbation\" importance analysis",
+      "\"layer-wise relevance propagation\" method",
+      "\"integrated gradients\" technique"
+    ],
+    "queries_full": [
+      "saliency and attribution methods for explaining deep image classifiers",
+      "\"saliency map\" visualization",
+      "\"feature attribution\" methods",
+      "\"gradient-based\" explanation",
+      "\"perturbation\" importance analysis",
+      "\"layer-wise relevance propagation\" method",
+      "\"integrated gradients\" technique",
+      "Grad-CAM",
+      "\"Integrated Gradients\"",
+      "LIME",
+      "SHAP"
+    ],
+    "results": {
+      "A arxiv_native": {
+        "pool_size": 5,
+        "pool_recall": 0.0,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "B +pool+hybrid_rerank": {
+        "pool_size": 5,
+        "pool_recall": 0.0,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "C +query_expansion": {
+        "pool_size": 702,
+        "pool_recall": 0.143,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "D +llm_rerank": {
+        "pool_size": 702,
+        "pool_recall": 0.143,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "E +named_methods (full)": {
+        "pool_size": 1142,
+        "pool_recall": 0.357,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      },
+      "F full, w_recency=0": {
+        "pool_size": 1142,
+        "pool_recall": 0.357,
+        "MAP@20": 0.0,
+        "P@10": 0.0,
+        "R@10": 0.0,
+        "nDCG@10": 0.0,
+        "P@20": 0.0,
+        "R@20": 0.0,
+        "nDCG@20": 0.0
+      }
+    },
+    "full_top20_hits": [],
+    "gold_not_in_full_pool": [
+      "arxiv:1311.2901",
+      "arxiv:1312.6034",
+      "arxiv:1412.6806",
+      "arxiv:1602.04938",
+      "arxiv:1704.02685",
+      "arxiv:1806.07421",
+      "arxiv:1806.10758",
+      "arxiv:1810.03292",
+      "arxiv:1910.01279"
+    ],
+    "full_top20": [
+      "arxiv:2506.23247",
+      "arxiv:2205.11266",
+      "arxiv:2303.17836",
+      "arxiv:2411.05698",
+      "arxiv:1906.02825",
+      "arxiv:2510.09135",
+      "arxiv:2106.08366",
+      "arxiv:2610.04605",
+      "arxiv:2502.17207",
+      "arxiv:2608.12299",
+      "arxiv:2412.09311",
+      "arxiv:2208.03608",
+      "arxiv:1908.02374",
+      "arxiv:2511.13081",
+      "arxiv:2105.01386",
+      "arxiv:2305.08546",
+      "arxiv:2605.12017",
+      "arxiv:2011.05002",
+      "arxiv:2004.10484",
+      "arxiv:2308.09381"
+    ]
+  }
+]
