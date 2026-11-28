@@ -24,7 +24,7 @@ def search(query: str, max_results: int = 50,
     cache_dir.mkdir(parents=True, exist_ok=True)
     path = cache_dir / (hashlib.sha256(f"{query}|{max_results}".encode()).hexdigest()[:24] + ".json")
     if path.exists():
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
     else:
         headers = {}
         if os.environ.get("SEMANTIC_SCHOLAR_API_KEY"):
@@ -38,7 +38,7 @@ def search(query: str, max_results: int = 50,
             time.sleep(3 * (attempt + 1))
         if data is None:
             raise RuntimeError("Semantic Scholar request failed (rate-limited or unreachable)")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
 
     papers = []
     for d in data.get("data", []):

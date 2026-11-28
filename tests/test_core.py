@@ -90,7 +90,7 @@ def test_wilson_and_kappa():
 
 # ---------- arXiv parsing & text processing
 def test_parse_arxiv_feed():
-    papers = parse_feed((FIX / "arxiv_sample.xml").read_text())
+    papers = parse_feed((FIX / "arxiv_sample.xml").read_text(encoding="utf-8"))
     ids = {p.arxiv_id for p in papers}
     assert ids == {"2106.09685", "2305.14314"}
     lora = next(p for p in papers if p.arxiv_id == "2106.09685")

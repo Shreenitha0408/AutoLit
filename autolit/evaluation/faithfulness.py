@@ -27,7 +27,7 @@ PDF_DIR = Path(".cache/pdfs")
 
 
 def load_summaries(run_dir: Path) -> list[PaperSummary]:
-    return [PaperSummary.from_dict(d) for d in json.loads((run_dir / "summaries.json").read_text())]
+    return [PaperSummary.from_dict(d) for d in json.loads((run_dir / "summaries.json").read_text(encoding="utf-8"))]
 
 
 def sample_claims(summaries: list[PaperSummary], n: int, seed: int = 0) -> list:
@@ -58,7 +58,7 @@ def build_rater(run_dir: Path, n: int = 40, seed: int = 0) -> Path:
     page = RATER_HTML.replace("__ITEMS__", json.dumps(items).replace("</", "<\\/")) \
                      .replace("__TITLE__", html.escape(run_dir.name))
     out = run_dir / "rater.html"
-    out.write_text(page)
+    out.write_text(page, encoding="utf-8")
     return out
 
 
@@ -78,7 +78,7 @@ def report(run_dir: Path, labels_csv: Path | None = None) -> dict:
     }
     if labels_csv and labels_csv.exists():
         by_id = {c.claim_id: c for c in grounded}
-        rows = [r for r in csv.DictReader(labels_csv.open()) if r.get("label")]
+        rows = [r for r in csv.DictReader(labels_csv.open(encoding="utf-8-sig", newline="")) if r.get("label")]
         human = [r["label"].upper() for r in rows]
         n = len(human)
         sup = human.count("SUPPORTED")

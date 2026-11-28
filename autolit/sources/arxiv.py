@@ -23,7 +23,7 @@ def _get(params: dict, cache_dir: Path) -> str:
     key = hashlib.sha256(repr(sorted(params.items())).encode()).hexdigest()[:24]
     path = cache_dir / f"{key}.xml"
     if path.exists():
-        return path.read_text()
+        return path.read_text(encoding="utf-8")
     for attempt in range(4):
         wait = 3.1 - (time.time() - _last_call[0])
         if wait > 0:
@@ -32,7 +32,7 @@ def _get(params: dict, cache_dir: Path) -> str:
         try:
             r = requests.get(API, params=params, timeout=60)
             if r.status_code == 200:
-                path.write_text(r.text)
+                path.write_text(r.text, encoding="utf-8")
                 return r.text
         except requests.RequestException:
             pass

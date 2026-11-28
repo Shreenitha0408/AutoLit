@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 
 from .retrieval import RetrievalConfig
@@ -29,6 +30,13 @@ def load_dotenv(path: Path = Path(".env")) -> None:
 
 
 def main(argv=None):
+    # Windows consoles and redirected output default to cp1252; paper titles contain
+    # Greek letters, maths symbols and accents. Never crash on printing them.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     load_dotenv()
     ap = argparse.ArgumentParser(prog="autolit", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -92,10 +100,10 @@ def main(argv=None):
         for g in a.gold:
             print(f"Evaluating {g} ...")
             results.append(evaluate_topic(g, llm))
-        (a.out / "retrieval_results.json").write_text(json.dumps(results, indent=2))
+        (a.out / "retrieval_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
         table = format_table(results)
         (a.out / "retrieval_results.md").write_text(
-            f"Retrieval model: `{llm.model}` · LLM calls: {llm.calls} · tokens: {llm.tokens}\n\n" + table)
+            f"Retrieval model: `{llm.model}` · LLM calls: {llm.calls} · tokens: {llm.tokens}\n\n" + table, encoding="utf-8")
         print(table)
 
     elif a.cmd == "rater":
@@ -105,7 +113,7 @@ def main(argv=None):
     elif a.cmd == "faithfulness":
         from .evaluation.faithfulness import report
         rep = report(a.run_dir, a.labels)
-        (a.run_dir / "faithfulness.json").write_text(json.dumps(rep, indent=2))
+        (a.run_dir / "faithfulness.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
         print(json.dumps(rep, indent=2))
 
 

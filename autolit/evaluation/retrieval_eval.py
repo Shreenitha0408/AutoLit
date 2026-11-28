@@ -28,7 +28,7 @@ KS = (10, 20)
 
 
 def load_gold(path: Path) -> tuple[str, set[str]]:
-    g = json.loads(Path(path).read_text())
+    g = json.loads(Path(path).read_text(encoding="utf-8"))
     return g["topic"], {f"arxiv:{r['arxiv_id']}" for r in g["relevant"]}
 
 

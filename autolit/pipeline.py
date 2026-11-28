@@ -33,7 +33,7 @@ def run(topic: str, out_dir: Path | None = None, n_papers: int = 12,
     ranked, info = retrieve(topic, ret, cfg)
     papers = ranked[:n_papers]
     (out_dir / "papers.json").write_text(json.dumps(
-        {"topic": topic, "info": info, "papers": [p.to_dict() for p in ranked[:cfg.top_k]]}, indent=2))
+        {"topic": topic, "info": info, "papers": [p.to_dict() for p in ranked[:cfg.top_k]]}, indent=2), encoding="utf-8")
     for i, p in enumerate(papers, 1):
         print(f"   {i:2d}. ({p.year}) {p.title[:90]}  [score {p.score:.2f}]")
 
@@ -50,7 +50,7 @@ def run(topic: str, out_dir: Path | None = None, n_papers: int = 12,
         print("[3/5] Judging each grounded claim against the paper text")
         for s in summaries:
             judge_paper_claims(s.grounded_claims(), source_for(s, pdf_dir), s.paper.title, jdg)
-    (out_dir / "summaries.json").write_text(json.dumps([s.to_dict() for s in summaries], indent=2))
+    (out_dir / "summaries.json").write_text(json.dumps([s.to_dict() for s in summaries], indent=2), encoding="utf-8")
 
     print(f"[4/5] Composing review (organised by {organization})")
     review = compose_review(topic, summaries, gen, organization)
@@ -59,8 +59,8 @@ def run(topic: str, out_dir: Path | None = None, n_papers: int = 12,
     if jdg:
         print("[5/5] Checking every review sentence against its cited claims")
         checks = verify_review(review, jdg)
-    (out_dir / "review.md").write_text(to_markdown(review, checks, info))
-    (out_dir / "references.bib").write_text(to_bibtex(review))
+    (out_dir / "review.md").write_text(to_markdown(review, checks, info), encoding="utf-8")
+    (out_dir / "references.bib").write_text(to_bibtex(review), encoding="utf-8")
 
     all_claims = [c for s in summaries for c in s.claims]
     grounded = [c for c in all_claims if c.grounded]
@@ -81,8 +81,8 @@ def run(topic: str, out_dir: Path | None = None, n_papers: int = 12,
                    "judge": jdg.model if jdg else None},
     }
     (out_dir / "checks.json").write_text(json.dumps(
-        {"sentences": checks, "dropped": review.dropped}, indent=2))
-    (out_dir / "run.json").write_text(json.dumps(stats, indent=2))
+        {"sentences": checks, "dropped": review.dropped}, indent=2), encoding="utf-8")
+    (out_dir / "run.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     print(json.dumps(stats, indent=2))
     print(f"Review written to {out_dir / 'review.md'}")
     return out_dir

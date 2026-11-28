@@ -223,7 +223,7 @@ def llm_rerank(topic: str, ranked: list[Paper], llm: LLM, cfg: RetrievalConfig,
     import json
     head, tail = ranked[:cfg.llm_rerank_top], ranked[cfg.llm_rerank_top:]
     cache_path = _ratings_cache(topic, llm)
-    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     todo = [p for p in head if p.paper_id not in cache]
     for i in range(0, len(todo), batch):
         group = todo[i:i + batch]
@@ -240,7 +240,7 @@ def llm_rerank(topic: str, ranked: list[Paper], llm: LLM, cfg: RetrievalConfig,
         for j, p in enumerate(group):
             if j in ratings:
                 cache[p.paper_id] = ratings[j]
-        cache_path.write_text(json.dumps(cache))
+        cache_path.write_text(json.dumps(cache), encoding="utf-8")
     for p in head:
         p.score_parts["llm"] = cache.get(p.paper_id, 0.0) / 3.0
         p.score = (1 - cfg.w_llm) * p.score + cfg.w_llm * p.score_parts["llm"]
