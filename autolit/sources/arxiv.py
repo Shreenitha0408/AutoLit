@@ -22,8 +22,10 @@ def _get(params: dict, cache_dir: Path) -> str:
     cache_dir.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha256(repr(sorted(params.items())).encode()).hexdigest()[:24]
     path = cache_dir / f"{key}.xml"
-    if path.exists():
-        return path.read_text(encoding="utf-8")
+    if path.exists() and path.stat().st_size > 0:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if text.rstrip().endswith("</feed>"):        # ignore half-written cache files
+            return text
     for attempt in range(4):
         wait = 3.1 - (time.time() - _last_call[0])
         if wait > 0:
@@ -32,7 +34,9 @@ def _get(params: dict, cache_dir: Path) -> str:
         try:
             r = requests.get(API, params=params, timeout=60)
             if r.status_code == 200:
-                path.write_text(r.text, encoding="utf-8")
+                tmp = path.with_suffix(".tmp")
+                tmp.write_text(r.text, encoding="utf-8")
+                tmp.replace(path)                         # atomic: never a partial file
                 return r.text
         except requests.RequestException:
             pass

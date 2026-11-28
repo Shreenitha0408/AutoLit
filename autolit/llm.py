@@ -67,8 +67,12 @@ class LLM:
             payload["response_format"] = {"type": "json_object"}
         path = self._key(payload)
         if path.exists():
-            self.cache_hits += 1
-            return json.loads(path.read_text(encoding="utf-8"))["content"]
+            try:
+                content = json.loads(path.read_text(encoding="utf-8"))["content"]
+                self.cache_hits += 1
+                return content
+            except (ValueError, KeyError):
+                path.unlink(missing_ok=True)          # corrupt cache entry: ask again
 
         delay = 5.0
         for attempt in range(self.max_retries):
@@ -101,7 +105,9 @@ class LLM:
             content = body["choices"][0]["message"]["content"] or ""
             self.calls += 1
             self.tokens += int((body.get("usage") or {}).get("total_tokens", 0))
-            path.write_text(json.dumps({"content": content, "model": self.model}), encoding="utf-8")
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"content": content, "model": self.model}), encoding="utf-8")
+            tmp.replace(path)
             return content
         raise LLMError(f"gave up after {self.max_retries} retries")
 
