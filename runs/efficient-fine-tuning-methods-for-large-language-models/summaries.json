@@ -1,0 +1,1485 @@
+[
+  {
+    "paper": {
+      "paper_id": "arxiv:2106.09685",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+      "authors": [
+        "Edward J. Hu",
+        "Yelong Shen",
+        "Phillip Wallis",
+        "Zeyuan Allen-Zhu",
+        "Yuanzhi Li",
+        "Shean Wang",
+        "Lu Wang",
+        "Weizhu Chen"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2106.09685",
+      "pdf_url": "https://arxiv.org/pdf/2106.09685v2",
+      "arxiv_id": "2106.09685",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8826413055666549,
+      "score_parts": {
+        "dense": 0.8475995659828186,
+        "bm25": 0.6739108765207363,
+        "recency": 0.42044820762685725,
+        "influence": 1.0,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P1.c1",
+        "paper_id": "arxiv:2106.09685",
+        "field": "problem",
+        "text": "The paper addresses the infeasibility of full fine-tuning for large models like GPT-3 175B due to the high cost of deploying independent instances.",
+        "evidence": "deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states full fine-tuning is infeasible and deploying independent 175B instances is prohibitively expensive."
+      },
+      {
+        "claim_id": "P1.c2",
+        "paper_id": "arxiv:2106.09685",
+        "field": "problem",
+        "text": "Full fine-tuning requires storing a different set of parameters for each downstream task, which is challenging for large pre-trained models.",
+        "evidence": "storing and deploying many independent instances of fine-tuned models can be challenging, if at all feasible",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt notes each downstream task learns a different set of parameters and storing many 175B instances is challenging."
+      },
+      {
+        "claim_id": "P1.c3",
+        "paper_id": "arxiv:2106.09685",
+        "field": "method",
+        "text": "LoRA freezes pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture.",
+        "evidence": "freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly says LoRA freezes pre-trained weights and injects trainable rank decomposition matrices into each transformer layer."
+      },
+      {
+        "claim_id": "P1.c4",
+        "paper_id": "arxiv:2106.09685",
+        "field": "method",
+        "text": "The method reduces the number of trainable parameters by 10,000 times and GPU memory requirement by 3 times compared to GPT-3 175B fine-tuned with Adam.",
+        "evidence": "LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt reports a 10,000\u00d7 reduction in trainable parameters and 3\u00d7 reduction in GPU memory compared to GPT\u20113 175B fine\u2011tuned with Adam."
+      },
+      {
+        "claim_id": "P1.c5",
+        "paper_id": "arxiv:2106.09685",
+        "field": "method",
+        "text": "LoRA introduces no additional inference latency because the weight matrices can be explicitly computed and stored for inference.",
+        "evidence": "we do not introduce any additional latency during inference compared to a \ufb01ne-tuned model by construction",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states LoRA introduces no additional inference latency and that weights can be computed and stored."
+      },
+      {
+        "claim_id": "P1.c6",
+        "paper_id": "arxiv:2106.09685",
+        "field": "results",
+        "text": "LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3.",
+        "evidence": "LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states LoRA performs on\u2011par or better than fine\u2011tuning on RoBERTa, DeBERTa, GPT\u20112, and GPT\u20113."
+      },
+      {
+        "claim_id": "P1.c7",
+        "paper_id": "arxiv:2106.09685",
+        "field": "results",
+        "text": "On the E2E NLG Challenge, GPT-2 medium with LoRA achieved a BLEU score of 70.4\u00b1.1, outperforming the full fine-tuning baseline of 68.2.",
+        "evidence": "GPT-2 M (FT)* 354.92M 68.2 ... GPT-2 M (LoRA) 0.35M 70.4\u00b1.1",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt shows GPT\u20112 medium with LoRA achieved BLEU 70.4\u00b10.1 versus baseline 68.2 on the E2E NLG Challenge."
+      },
+      {
+        "claim_id": "P1.c8",
+        "paper_id": "arxiv:2106.09685",
+        "field": "results",
+        "text": "Adapter layers introduce significant inference latency in short-sequence-length scenarios, whereas LoRA does not.",
+        "evidence": "The inference latency introduced by adapter layers can be signi\ufb01cant in an online, short-sequence-length scenario",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt notes adapter layers add significant latency in short\u2011sequence scenarios, while LoRA does not add latency."
+      },
+      {
+        "claim_id": "P1.c9",
+        "paper_id": "arxiv:2106.09685",
+        "field": "limitations",
+        "text": "The authors state that they mostly depend on heuristics to select the weight matrices to apply LoRA to.",
+        "evidence": "We mostly depend on heuristics to select the weight matrices to apply LoRA to",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states they mostly depend on heuristics to select the weight matrices to apply LoRA to."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": []
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2101.00190",
+      "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+      "abstract": "Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training.",
+      "authors": [
+        "Xiang Lisa Li",
+        "Percy Liang"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2101.00190",
+      "pdf_url": "https://arxiv.org/pdf/2101.00190v1",
+      "arxiv_id": "2101.00190",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8319115964399877,
+      "score_parts": {
+        "dense": 0.8736487627029419,
+        "bm25": 0.6877189260007398,
+        "recency": 0.42044820762685725,
+        "influence": 0.47802407717621825,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P2.c1",
+        "paper_id": "arxiv:2101.00190",
+        "field": "problem",
+        "text": "The paper addresses the issue that fine-tuning large pretrained language models requires storing a full copy of parameters for each task.",
+        "evidence": "However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states that fine-tuning modifies all parameters and therefore necessitates storing a full copy for each task."
+      },
+      {
+        "claim_id": "P2.c2",
+        "paper_id": "arxiv:2101.00190",
+        "field": "method",
+        "text": "The authors propose prefix-tuning, which keeps language model parameters frozen while optimizing a small continuous task-specific vector called the prefix.",
+        "evidence": "we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix).",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly says prefix\u2011tuning keeps parameters frozen and optimizes a small continuous vector called the prefix."
+      },
+      {
+        "claim_id": "P2.c3",
+        "paper_id": "arxiv:2101.00190",
+        "field": "method",
+        "text": "Prefix-tuning allows subsequent tokens to attend to the optimized prefix as if it were virtual tokens.",
+        "evidence": "Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\".",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says subsequent tokens attend to the prefix as if it were virtual tokens."
+      },
+      {
+        "claim_id": "P2.c4",
+        "paper_id": "arxiv:2101.00190",
+        "field": "results",
+        "text": "Prefix-tuning obtains comparable performance to fine-tuning in the full data setting while learning only 0.1% of the parameters.",
+        "evidence": "We find that by learning only 0.1% of the parameters, prefix-tuning obtains comparable performance in the full data setting",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt reports that learning only 0.1% of the parameters yields comparable performance in the full data setting."
+      },
+      {
+        "claim_id": "P2.c5",
+        "paper_id": "arxiv:2101.00190",
+        "field": "results",
+        "text": "In low-data regimes, prefix-tuning outperforms fine-tuning by an average of 2.9 BLEU points.",
+        "evidence": "Figure 3 (right) shows that prefix-tuning outperforms fine-tuning in low-data regimes by 2.9 BLEU on average",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states prefix-tuning outperforms fine-tuning by 2.9 BLEU points in low-data regimes."
+      },
+      {
+        "claim_id": "P2.c6",
+        "paper_id": "arxiv:2101.00190",
+        "field": "results",
+        "text": "For summarization on the XSUM dataset, prefix-tuning slightly underperforms fine-tuning on ROUGE-1, ROUGE-2, and ROUGE-L metrics.",
+        "evidence": "Table 2: Metrics for summarization on XSUM. Prefix-tuning slightly underperforms fine-tuning.",
+        "grounded": true,
+        "match_score": 98.9,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt shows prefix-tuning slightly underperforms fine-tuning on ROUGE-1, ROUGE-2, and ROUGE-L for XSUM summarization."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": [
+      "limitations"
+    ]
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2303.10512",
+      "title": "AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+      "abstract": "Fine-tuning large pre-trained language models on downstream tasks has become an important paradigm in NLP. However, common practice fine-tunes all of the parameters in a pre-trained model, which becomes prohibitive when a large number of downstream tasks are present. Therefore, many fine-tuning methods are proposed to learn incremental updates of pre-trained weights in a parameter efficient way, e.g., low-rank increments. These methods often evenly distribute the budget of incremental updates across all pre-trained weight matrices, and overlook the varying importance of different weight parameters. As a consequence, the fine-tuning performance is suboptimal. To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score. In particular, AdaLoRA parameterizes the incremental updates in the form of singular value decomposition. Such a novel approach allows us to effectively prune the singular values of unimportant updates, which is essentially to reduce their parameter budget but circumvent intensive exact SVD computations. We conduct extensive experiments with several pre-trained models on natural language processing, question answering, and natural language generation to validate the effectiveness of AdaLoRA. Results demonstrate that AdaLoRA manifests notable improvement over baselines, especially in the low budget settings. Our code is publicly available at https://github.com/QingruZhang/AdaLoRA .",
+      "authors": [
+        "Qingru Zhang",
+        "Minshuo Chen",
+        "Alexander Bukharin",
+        "Nikos Karampatziakis",
+        "Pengcheng He",
+        "Yu Cheng",
+        "Weizhu Chen",
+        "Tuo Zhao"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2303.10512",
+      "pdf_url": "https://arxiv.org/pdf/2303.10512v2",
+      "arxiv_id": "2303.10512",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8273727259930896,
+      "score_parts": {
+        "dense": 0.8706427812576294,
+        "bm25": 0.81646108318431,
+        "recency": 0.5946035575013605,
+        "influence": 0.3508465488801795,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P3.c1",
+        "paper_id": "arxiv:2303.10512",
+        "field": "problem",
+        "text": "The paper addresses the issue that common fine-tuning methods evenly distribute the parameter budget across weight matrices, ignoring their varying importance.",
+        "evidence": "These methods often evenly distribute the budget of incremental updates across all pre-trained weight matrices, and overlook the varying importance of different weight parameters.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states common methods evenly distribute budget and ignore varying importance."
+      },
+      {
+        "claim_id": "P3.c2",
+        "paper_id": "arxiv:2303.10512",
+        "field": "problem",
+        "text": "Full fine-tuning of large pre-trained models is prohibitively expensive in terms of memory when handling multiple downstream tasks simultaneously.",
+        "evidence": "Given a large number of down-stream tasks, full fine-tuning requires that each task maintains a separated copy of large models. The resulting memory consumption is prohibitively expensive.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says full fine-tuning requires separate copies and memory is prohibitively expensive."
+      },
+      {
+        "claim_id": "P3.c3",
+        "paper_id": "arxiv:2303.10512",
+        "field": "method",
+        "text": "The authors propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices based on their importance scores.",
+        "evidence": "we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says AdaLoRA adaptively allocates budget based on importance scores."
+      },
+      {
+        "claim_id": "P3.c4",
+        "paper_id": "arxiv:2303.10512",
+        "field": "method",
+        "text": "AdaLoRA parameterizes incremental updates using singular value decomposition to prune singular values of unimportant updates without intensive exact SVD computations.",
+        "evidence": "AdaLoRA parameterizes the incremental updates in the form of singular value decomposition. Such a novel approach allows us to effectively prune the singular values of unimportant updates",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says AdaLoRA uses SVD to prune singular values and avoid intensive exact SVD."
+      },
+      {
+        "claim_id": "P3.c5",
+        "paper_id": "arxiv:2303.10512",
+        "field": "method",
+        "text": "The method uses a new importance metric that combines the singular value and vectors in the triplet, utilizing sensitivity smoothing and uncertainty quantification.",
+        "evidence": "we propose a newly-designed importance metric in account of both the singular value and vectors in triplet Gk,i: Sk,i = s(\u03bbk,i) + 1 d1 d1\u2211 j=1 s(Pk,ji) + 1 d2 d2\u2211 j=1 s(Qk,ij )",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "PARTIAL",
+        "judge_reason": "The excerpt confirms a new importance metric combining singular values and vectors, but does not mention sensitivity smoothing or uncertainty quantification."
+      },
+      {
+        "claim_id": "P3.c6",
+        "paper_id": "arxiv:2303.10512",
+        "field": "results",
+        "text": "AdaLoRA achieves better or on par performance compared with existing approaches on all GLUE datasets under all budget levels.",
+        "evidence": "We see that AdaLoRA achieves better or on par performance compared with existing approaches on all datasets under all budget levels.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly states AdaLoRA achieves better or on par performance on all GLUE datasets under all budget levels."
+      },
+      {
+        "claim_id": "P3.c7",
+        "paper_id": "arxiv:2303.10512",
+        "field": "results",
+        "text": "With a parameter budget of 0.3M, AdaLoRA achieves 87.36% accuracy on RTE, which is 1.8% higher than the best-performing baseline.",
+        "evidence": "when the parameter budget is 0.3M, AdaLoRA achieves 87.36% accuracy on RTE, which is 1.8% higher than the best-performing baseline.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt provides the exact accuracy and improvement claim for 0.3M budget on RTE."
+      },
+      {
+        "claim_id": "P3.c8",
+        "paper_id": "arxiv:2303.10512",
+        "field": "results",
+        "text": "AdaLoRA with an extreme low budget of 0.16% achieves 88.78% F1 on SQuADv2.0, close to the performance of the highest budget setting.",
+        "evidence": "AdaLoRA achieves 88.78% F1 on SQuADv2.0 when the budget is 0.16%. It is close to the performance (88.89% F1) of the highest budget (4.65%)",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt reports 88.78% F1 at 0.16% budget and notes it is close to the highest budget performance."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": [
+      "limitations"
+    ]
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2411.09539",
+      "title": "Fine-tuning Large Language Models with Limited Data: A Survey and Practical Guide",
+      "abstract": "Fine-tuning large language models (LLMs) with limited data poses a practical challenge in low-resource languages, specialized domains, and constrained deployment settings. While pre-trained LLMs provide strong foundations, effective adaptation under data scarcity requires focused and efficient fine-tuning techniques. This paper presents a structured and practical survey of recent methods for fine-tuning LLMs in data-scarce scenarios. We systematically review parameter-efficient fine-tuning techniques that lower training and deployment costs, domain and cross-lingual adaptation methods for both encoder and decoder models, and model specialization strategies. We further examine preference alignment approaches that guide model behavior using limited human or synthetic feedback, emphasizing sample and compute efficiency. Throughout, we highlight empirical trade-offs, selection criteria, and best practices for choosing suitable techniques based on task constraints, including model scaling, data scaling, and the mitigation of catastrophic forgetting. The aim is to equip researchers and practitioners with actionable insights for effectively fine-tuning LLMs when data and resources are limited.",
+      "authors": [
+        "Marton Szep",
+        "Daniel Rueckert",
+        "R\u00fcdiger von Eisenhart-Rothe",
+        "Florian Hinterwimmer"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2411.09539",
+      "pdf_url": "https://arxiv.org/pdf/2411.09539v2",
+      "arxiv_id": "2411.09539",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8096358262103823,
+      "score_parts": {
+        "dense": 0.9084800481796265,
+        "bm25": 0.8868389652192864,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P4.c1",
+        "paper_id": "arxiv:2411.09539",
+        "field": "problem",
+        "text": "The paper addresses the challenge of fine-tuning large language models in scenarios with limited data, such as low-resource languages and specialized domains.",
+        "evidence": "Fine-tuning large language models (LLMs) with limited data poses a practical challenge in low-resource languages, specialized domains, and constrained deployment settings.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly states the paper addresses fine\u2011tuning LLMs with limited data in low\u2011resource languages and specialized domains."
+      },
+      {
+        "claim_id": "P4.c2",
+        "paper_id": "arxiv:2411.09539",
+        "field": "problem",
+        "text": "Effective adaptation of pre-trained LLMs under data scarcity requires focused and efficient fine-tuning techniques.",
+        "evidence": "While pre-trained LLMs provide strong foundations, effective adaptation under data scarcity requires focused and efficient fine-tuning techniques.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt states that effective adaptation under data scarcity requires focused and efficient fine\u2011tuning techniques."
+      },
+      {
+        "claim_id": "P4.c3",
+        "paper_id": "arxiv:2411.09539",
+        "field": "method",
+        "text": "The authors systematically review parameter-efficient fine-tuning techniques, domain adaptation methods, and model specialization strategies to lower training and deployment costs.",
+        "evidence": "We systematically review parameter-efficient fine-tuning techniques that lower training and deployment costs, domain and cross-lingual adaptation methods for both encoder and decoder models, and model specialization strategies.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt says the authors systematically review parameter\u2011efficient fine\u2011tuning, domain adaptation, and specialization strategies to lower training and deployment costs."
+      },
+      {
+        "claim_id": "P4.c4",
+        "paper_id": "arxiv:2411.09539",
+        "field": "method",
+        "text": "The survey examines preference alignment approaches that guide model behavior using limited human or synthetic feedback, emphasizing sample and compute efficiency.",
+        "evidence": "We further examine preference alignment approaches that guide model behavior using limited human or synthetic feedback, emphasizing sample and compute efficiency.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt says the survey examines preference alignment approaches using limited human or synthetic feedback, emphasizing sample and compute efficiency."
+      },
+      {
+        "claim_id": "P4.c5",
+        "paper_id": "arxiv:2411.09539",
+        "field": "method",
+        "text": "The paper highlights empirical trade-offs and selection criteria for choosing techniques based on task constraints, including model scaling and mitigation of catastrophic forgetting.",
+        "evidence": "Throughout, we highlight empirical trade-offs, selection criteria, and best practices for choosing suitable techniques based on task constraints, including model scaling, data scaling, and the mitigation of catastrophic forgetting.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states empirical trade\u2011offs, selection criteria, and mitigation of catastrophic forgetting."
+      },
+      {
+        "claim_id": "P4.c6",
+        "paper_id": "arxiv:2411.09539",
+        "field": "results",
+        "text": "The authors report that a small number of high-quality, diverse examples outperforms larger, noisier datasets, with SPIN matching 50k-sample performance using just 1.8k examples.",
+        "evidence": "Multiple studies consistently show that a small number of highquality, diverse examples outperforms larger, noisier datasets (Zhou et al., 2023; Shen et al., 2024). For instance, SPIN matches its original 50ksample performance using just 1.8k well-curated examples",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt cites small high\u2011quality examples outperforming larger noisy sets and SPIN matching 50k\u2011sample performance with 1.8k examples."
+      },
+      {
+        "claim_id": "P4.c7",
+        "paper_id": "arxiv:2411.09539",
+        "field": "results",
+        "text": "The paper notes that DPO alignment starts to hurt downstream performance after a single epoch, and preference-aligned models often produce longer outputs than those trained with SFT alone.",
+        "evidence": "Tunstall et al. (2024) report that DPO alignment starts to hurt downstream performance after a single epoch. Preference-aligned models often produce longer outputs than those trained with SFT alone",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt reports DPO hurts downstream performance after one epoch and preference\u2011aligned models produce longer outputs than SFT alone."
+      },
+      {
+        "claim_id": "P4.c8",
+        "paper_id": "arxiv:2411.09539",
+        "field": "results",
+        "text": "Model merging is reported to be effective for low-resource languages, where merging models with complementary capabilities outperforms conventional continued pre-training followed by supervised fine-tuning.",
+        "evidence": "It has also proven effective for low-resource languages, where merging models with complementary capabilities outperforms conventional CPT followed by SFT (Tao et al., 2024).",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt notes model merging outperforms conventional CPT+SFT for low\u2011resource languages."
+      },
+      {
+        "claim_id": "P4.c9",
+        "paper_id": "arxiv:2411.09539",
+        "field": "limitations",
+        "text": "The authors state that the effects of alignment strategies on downstream outcomes remain underexplored, particularly in relation to model scale, output style, and non-English settings.",
+        "evidence": "Overall, the effects of alignment strategies on downstream outcomes remain underexplored, particularly in relation to model scale, output style, and non-English settings, highlighting a need for more systematic evaluation.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly states that the effects of alignment strategies on downstream outcomes remain underexplored, especially regarding model scale, output style, and non-English settings."
+      },
+      {
+        "claim_id": "P4.c10",
+        "paper_id": "arxiv:2411.09539",
+        "field": "limitations",
+        "text": "The paper identifies that current benchmarks often fall short for assessing real-world applicability, especially for non-English and domain-specific tasks.",
+        "evidence": "Finally, we stress the importance of transparent reporting of datasets, training protocols, and evaluation metrics for reproducibility and fair comparison, especially for non-English and domain-specific tasks, where current benchmarks often fall short for assessing real-world applicability.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt notes that current benchmarks often fall short for assessing real-world applicability, particularly for non-English and domain-specific tasks."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": []
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2106.10199",
+      "title": "BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models",
+      "abstract": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified. We show that with small-to-medium training data, applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model. For larger data, the method is competitive with other sparse fine-tuning methods. Besides their practical utility, these findings are relevant for the question of understanding the commonly-used process of finetuning: they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.",
+      "authors": [
+        "Elad Ben-Zaken",
+        "Shauli Ravfogel",
+        "Yoav Goldberg"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2106.10199",
+      "pdf_url": "https://arxiv.org/pdf/2106.10199v5",
+      "arxiv_id": "2106.10199",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8086686450265653,
+      "score_parts": {
+        "dense": 0.8512632846832275,
+        "bm25": 0.727150135255364,
+        "recency": 0.42044820762685725,
+        "influence": 0.3508465488801795,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P5.c1",
+        "paper_id": "arxiv:2106.10199",
+        "field": "problem",
+        "text": "The paper addresses the high cost of training and deploying large pre-trained models and the need for fine-tuning methods that modify only a small subset of parameters.",
+        "evidence": "The large size of these models make them expensive to train and, more importantly, expensive to deploy.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states the models are expensive to train and deploy and motivates fine-tuning variants that modify only a small subset of parameters."
+      },
+      {
+        "claim_id": "P5.c2",
+        "paper_id": "arxiv:2106.10199",
+        "field": "problem",
+        "text": "The authors aim to determine whether fine-tuning primarily exposes existing knowledge from pre-training or learns new task-specific capabilities.",
+        "evidence": "they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly says the findings support the hypothesis that finetuning mainly exposes pre\u2011training knowledge rather than learning new task\u2011specific knowledge."
+      },
+      {
+        "claim_id": "P5.c3",
+        "paper_id": "arxiv:2106.10199",
+        "field": "method",
+        "text": "The authors propose BitFit, a sparse fine-tuning method that freezes most transformer-encoder parameters and trains only the bias-terms and the task-specific classification layer.",
+        "evidence": "We propose a method we call BitFit1 (BIas-Term FIne-Tuning), in which we freeze most of the transformer-encoder parameters, and train only the bias-terms and the task-speci\ufb01c classi\ufb01cation layer.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt describes BitFit as freezing most encoder parameters and training only bias terms plus the task\u2011specific classification layer."
+      },
+      {
+        "claim_id": "P5.c4",
+        "paper_id": "arxiv:2106.10199",
+        "field": "method",
+        "text": "BitFit is designed to change the same set of parameters for every task, enabling tasks to arrive in a stream without simultaneous access to all datasets.",
+        "evidence": "Changing the same set of parameters for every tasks (task-invariance).",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt notes BitFit changes the same set of parameters for every task, enabling streaming tasks without simultaneous dataset access."
+      },
+      {
+        "claim_id": "P5.c5",
+        "paper_id": "arxiv:2106.10199",
+        "field": "results",
+        "text": "On the GLUE benchmark using BERT-Large, BitFit achieves an average score of 84.2, which is competitive with Full-FT's 84.1 while using only 0.08% of the parameters.",
+        "evidence": "BL BitFit 0.08% 91.4\u00b12.4 93.2\u00b10.4 84.4\u00b10.2 84.8\u00b10.1 63.6\u00b10.7 91.7\u00b10.5 90.3\u00b10.1 73.2\u00b13.7 85.4\u00b10.1 84.2",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt lists BERT-Large BitFit avg 84.2 vs Full-FT 84.1 with 0.08% parameters."
+      },
+      {
+        "claim_id": "P5.c6",
+        "paper_id": "arxiv:2106.10199",
+        "field": "results",
+        "text": "The paper finds that the generalization gap is substantially smaller for BitFit models compared to full fine-tuning models.",
+        "evidence": "we \ufb01nd that the generalization gap (Shalev-Shwartz and Ben-David, 2014)\u2014the difference between training error and test error\u2014is substantially smaller for the BitFit models.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states BitFit has a substantially smaller generalization gap than full fine-tuning."
+      },
+      {
+        "claim_id": "P5.c7",
+        "paper_id": "arxiv:2106.10199",
+        "field": "results",
+        "text": "BitFit outperforms Full-FT in the smaller-data regime on SQuAD v1.0, but the trend reverses when more training data is available.",
+        "evidence": "BitFit dominates over FullFT in the smaller-data regime, while the trend is reversed when more training data is available.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt describes BitFit dominating in small-data regime and the trend reversing with more data."
+      },
+      {
+        "claim_id": "P5.c8",
+        "paper_id": "arxiv:2106.10199",
+        "field": "limitations",
+        "text": "The authors report that BitFit performance is worse than Full-FT when larger amounts of training data are available.",
+        "evidence": "the trend is reversed when more training data is available.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt confirms BitFit performance is worse than Full-FT when more training data is available."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": []
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2407.13906",
+      "title": "Crafting Efficient Fine-Tuning Strategies for Large Language Models",
+      "abstract": "This paper addresses the challenges of efficiently fine-tuning large language models (LLMs) by exploring data efficiency and hyperparameter optimization. We investigate the minimum data required for effective fine-tuning and propose a novel hyperparameter optimization method that leverages early-stage model performance. Our experiments demonstrate that fine-tuning with as few as 200 samples can improve model accuracy from 70\\% to 88\\% in a product attribute extraction task. We identify a saturation point of approximately 6,500 samples, beyond which additional data yields diminishing returns. Our proposed bayesian hyperparameter optimization method, which evaluates models at 20\\% of total training time, correlates strongly with final model performance, with 4 out of 5 top early-stage models remaining in the top 5 at completion. This approach led to a 2\\% improvement in accuracy over baseline models when evaluated on an independent test set. These findings offer actionable insights for practitioners, potentially reducing computational load and dependency on extensive datasets while enhancing overall performance of fine-tuned LLMs.",
+      "authors": [
+        "Michael Oliver",
+        "Guan Wang"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.13906",
+      "pdf_url": "https://arxiv.org/pdf/2407.13906v1",
+      "arxiv_id": "2407.13906",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8075118676566995,
+      "score_parts": {
+        "dense": 0.9146560430526733,
+        "bm25": 0.8344543136595851,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P6.c1",
+        "paper_id": "arxiv:2407.13906",
+        "field": "problem",
+        "text": "The paper addresses the challenge of fine-tuning large language models by focusing on data efficiency and hyperparameter optimization to reduce computational resources.",
+        "evidence": "This paper addresses these challenges by focusing on two key aspects of the fine-tuning process: data efficiency and hyperparameter optimization.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt states the paper focuses on data efficiency and hyperparameter optimization to reduce computational resources."
+      },
+      {
+        "claim_id": "P6.c2",
+        "paper_id": "arxiv:2407.13906",
+        "field": "problem",
+        "text": "Collecting and annotating large datasets for fine-tuning is described as time-consuming, expensive, and often limiting in specialized domains.",
+        "evidence": "Collecting and annotating large datasets is time-consuming and expensive, and in some cases, such as in specialized domains or low-resource languages, extensive data may not be available.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly describes collecting and annotating large datasets as time-consuming, expensive, and limiting in specialized domains."
+      },
+      {
+        "claim_id": "P6.c3",
+        "paper_id": "arxiv:2407.13906",
+        "field": "method",
+        "text": "The authors propose a Bayesian hyperparameter optimization method that evaluates models at 20% of total training time to predict final performance.",
+        "evidence": "Our proposed bayesian hyperparameter optimization method, which evaluates models at 20% of total training time, correlates strongly with final model performance",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt describes a Bayesian hyperparameter optimization method that evaluates models at 20% of total training time."
+      },
+      {
+        "claim_id": "P6.c4",
+        "paper_id": "arxiv:2407.13906",
+        "field": "method",
+        "text": "The study optimizes six key hyperparameters of the LoRA fine-tuning process, including LoRA target layers.",
+        "evidence": "Our study focuses on optimizing 6 key hyperparameters of the LoRA fine-tuning process. These hyperparameters were selected based on their significant impact on model performance",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt lists six key hyperparameters of LoRA fine-tuning, including LoRA target layers."
+      },
+      {
+        "claim_id": "P6.c5",
+        "paper_id": "arxiv:2407.13906",
+        "field": "method",
+        "text": "The dataset construction involved 5,000 web pages re-weighted to sample rarer classes, with ground truth extracted using OpenAI\u2019s GPT4.",
+        "evidence": "We define a training sample of 5000 web pages, re-weighted to sample rarer classes of web pages such as contact pages... We extract the \"ground truth\" with OpenAI\u2019s GPT4",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt states 5,000 web pages re-weighted for rarer classes and ground truth extracted with OpenAI\u2019s GPT\u20114."
+      },
+      {
+        "claim_id": "P6.c6",
+        "paper_id": "arxiv:2407.13906",
+        "field": "results",
+        "text": "Fine-tuning with as few as 200 samples improved model accuracy from 70% to 88% in a product attribute extraction task.",
+        "evidence": "Our experiments demonstrate that fine-tuning with as few as 200 samples can improve model accuracy from 70% to 88% in a product attribute extraction task.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly reports 200 samples improving accuracy from 70% to 88% on a product attribute extraction task."
+      },
+      {
+        "claim_id": "P6.c7",
+        "paper_id": "arxiv:2407.13906",
+        "field": "results",
+        "text": "The authors identified a saturation point of approximately 6,500 samples, beyond which additional data yields diminishing returns.",
+        "evidence": "We identify a saturation point of approximately 6,500 samples, beyond which additional data yields diminishing returns.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt mentions a saturation point of about 6,500 samples with diminishing returns."
+      },
+      {
+        "claim_id": "P6.c8",
+        "paper_id": "arxiv:2407.13906",
+        "field": "results",
+        "text": "The proposed hyperparameter optimization approach led to a 2% improvement in accuracy over baseline models on an independent test set.",
+        "evidence": "This approach led to a 2% improvement in accuracy over baseline models when evaluated on an independent test set.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt notes a 2% accuracy improvement over baseline on an independent test set from the hyperparameter optimization approach."
+      },
+      {
+        "claim_id": "P6.c9",
+        "paper_id": "arxiv:2407.13906",
+        "field": "limitations",
+        "text": "The authors report that some fine-tuning configurations produced non-functioning models with 0 accuracy, particularly during the exploration phase.",
+        "evidence": "Models with 0 accuracy indicate that the fine-tuning produced non-functioning models, the details of this are investigated in Appendix C.1.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "PARTIAL",
+        "judge_reason": "Excerpt confirms 0\u2011accuracy non\u2011functioning models but does not mention that this occurred particularly during the exploration phase."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": []
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2401.16405",
+      "title": "Scaling Sparse Fine-Tuning to Large Language Models",
+      "abstract": "Large Language Models (LLMs) are difficult to fully fine-tune (e.g., with instructions or human feedback) due to their sheer number of parameters. A family of parameter-efficient sparse fine-tuning methods have proven promising in terms of performance but their memory requirements increase proportionally to the size of the LLMs. In this work, we scale sparse fine-tuning to state-of-the-art LLMs like LLaMA 2 7B and 13B. We propose SpIEL, a novel sparse fine-tuning method which, for a desired density level, maintains an array of parameter indices and the deltas of these parameters relative to their pretrained values. It iterates over: (a) updating the active deltas, (b) pruning indices (based on the change of magnitude of their deltas) and (c) regrowth of indices. For regrowth, we explore two criteria based on either the accumulated gradients of a few candidate parameters or their approximate momenta estimated using the efficient SM3 optimizer. We experiment with instruction-tuning of LLMs on standard dataset mixtures, finding that SpIEL is often superior to popular parameter-efficient fine-tuning methods like LoRA (low-rank adaptation) in terms of performance and comparable in terms of run time. We additionally show that SpIEL is compatible with both quantization and efficient optimizers, to facilitate scaling to ever-larger model sizes. We release the code for SpIEL at https://github.com/AlanAnsell/peft and for the instruction-tuning experiments at https://github.com/ducdauge/sft-llm.",
+      "authors": [
+        "Alan Ansell",
+        "Ivan Vuli\u0107",
+        "Hannah Sterz",
+        "Anna Korhonen",
+        "Edoardo M. Ponti"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2401.16405",
+      "pdf_url": "https://arxiv.org/pdf/2401.16405v2",
+      "arxiv_id": "2401.16405",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.805536813499115,
+      "score_parts": {
+        "dense": 0.90424644947052,
+        "bm25": 0.8671987748303228,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P7.c1",
+        "paper_id": "arxiv:2401.16405",
+        "field": "problem",
+        "text": "The authors state that Large Language Models are difficult to fully fine-tune due to their large number of parameters.",
+        "evidence": "Large Language Models (LLMs) are difficult to fully fine-tune (e.g., with instructions or human feedback) due to their sheer number of parameters.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states LLMs are difficult to fully fine-tune due to their sheer number of parameters."
+      },
+      {
+        "claim_id": "P7.c2",
+        "paper_id": "arxiv:2401.16405",
+        "field": "problem",
+        "text": "Existing parameter-efficient sparse fine-tuning methods have memory requirements that increase proportionally to the size of the LLMs.",
+        "evidence": "A family of parameter-efficient sparse fine-tuning methods have proven promising in terms of performance but their memory requirements increase proportionally to the size of the LLMs.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states memory requirements of sparse fine-tuning methods increase proportionally to LLM size."
+      },
+      {
+        "claim_id": "P7.c3",
+        "paper_id": "arxiv:2401.16405",
+        "field": "method",
+        "text": "The authors propose SpIEL, a sparse fine-tuning method that maintains an array of parameter indices and their deltas relative to pretrained values.",
+        "evidence": "We propose SpIEL, a novel sparse fine-tuning method which, for a desired density level, maintains an array of parameter indices and the deltas of these parameters relative to their pretrained values.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt describes SpIEL maintaining array of parameter indices and deltas relative to pretrained values."
+      },
+      {
+        "claim_id": "P7.c4",
+        "paper_id": "arxiv:2401.16405",
+        "field": "method",
+        "text": "SpIEL iterates over updating active deltas, pruning indices based on delta magnitude changes, and regrowing indices.",
+        "evidence": "It iterates over: (a) updating the active deltas, (b) pruning indices (based on the change of magnitude of their deltas) and (c) regrowth of indices.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt lists SpIEL iterating over updating deltas, pruning based on magnitude change, and regrowth."
+      },
+      {
+        "claim_id": "P7.c5",
+        "paper_id": "arxiv:2401.16405",
+        "field": "method",
+        "text": "The authors explore two criteria for regrowth: accumulated gradients of candidate parameters or approximate momenta estimated using the SM3 optimizer.",
+        "evidence": "For regrowth, we explore two criteria based on either the accumulated gradients of a few candidate parameters or their approximate momenta estimated using the efficient SM3 optimizer.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states the two regrowth criteria."
+      },
+      {
+        "claim_id": "P7.c6",
+        "paper_id": "arxiv:2401.16405",
+        "field": "results",
+        "text": "The authors find that SpIEL is often superior to popular parameter-efficient fine-tuning methods like LoRA in terms of performance.",
+        "evidence": "finding that SpIEL is often superior to popular parameter-efficient fine-tuning methods like LoRA (low-rank adaptation) in terms of performance and comparable in terms of run time.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states spiel is often superior to LoRA in performance."
+      },
+      {
+        "claim_id": "P7.c7",
+        "paper_id": "arxiv:2401.16405",
+        "field": "results",
+        "text": "SpIEL-AG is superior in 5 out of the 6 combinations of scales and instruction tuning datasets tested.",
+        "evidence": "Hence, SpIEL-AG appears to be the strongest method overall. AG vs MA Comparing the two SpIEL growth criteria, there appears to be a trade-off between performance and memory usage, with the more memory-efficient SpIEL-MA generally performing a little worse than SpIEL-AG, except for a few cases, such as HumanEval evaluation for Llama2-7b. Since GPT4-Alpaca (used for HumanEval evaluation) has the same amount of training examples as Flan v2, we rule out that this difference is due to different levels of sample efficiency between SpIEL-AG and SpIEL-MA. Ceiling We find that SpIEL-AG generally matches the per5It is possible that the hyperparameters chosen for SpIEL during the hyperparameter search on Flan v2 do not always transfer well to T\u00a8ulu v2, which is a much larger dataset with a different distribution of task types. formance of full fine-tuning on most tasks, except GSM and HumanEval when fine-tuned on T\u00a8ulu v2, where FullFT vastly outperforms all PEFT methods.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt reports spiel\u2011ag superior in 5 of 6 combinations."
+      },
+      {
+        "claim_id": "P7.c8",
+        "paper_id": "arxiv:2401.16405",
+        "field": "results",
+        "text": "The authors show that SpIEL is compatible with both quantization and efficient optimizers to facilitate scaling to larger model sizes.",
+        "evidence": "We additionally show that SpIEL is compatible with both quantization and efficient optimizers, to facilitate scaling to ever-larger model sizes.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt confirms spiel is compatible with quantization and efficient optimizers."
+      },
+      {
+        "claim_id": "P7.c9",
+        "paper_id": "arxiv:2401.16405",
+        "field": "limitations",
+        "text": "The authors note that hyperparameters chosen for SpIEL on Flan v2 may not transfer well to Tulu v2 due to its larger size and different task distribution.",
+        "evidence": "It is possible that the hyperparameters chosen for SpIEL during the hyperparameter search on Flan v2 do not always transfer well to T\u00a8ulu v2, which is a much larger dataset with a different distribution of task types.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states hyperparameters from Flan v2 may not transfer well to Tulu v2 due to its larger size and different task distribution."
+      },
+      {
+        "claim_id": "P7.c10",
+        "paper_id": "arxiv:2401.16405",
+        "field": "limitations",
+        "text": "Full fine-tuning vastly outperforms all PEFT methods on GSM and HumanEval when fine-tuned on Tulu v2.",
+        "evidence": "except GSM and HumanEval when fine-tuned on T\u00a8ulu v2, where FullFT vastly outperforms all PEFT methods.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt confirms full fine-tuning vastly outperforms all PEFT methods on GSM and HumanEval when fine-tuned on Tulu v2."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": []
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2004.14129",
+      "title": "How fine can fine-tuning be? Learning efficient language models",
+      "abstract": "State-of-the-art performance on language understanding tasks is now achieved with increasingly large networks; the current record holder has billions of parameters. Given a language model pre-trained on massive unlabeled text corpora, only very light supervised fine-tuning is needed to learn a task: the number of fine-tuning steps is typically five orders of magnitude lower than the total parameter count. Does this mean that fine-tuning only introduces small differences from the pre-trained model in the parameter space? If so, can one avoid storing and computing an entire model for each task? In this work, we address these questions by using Bidirectional Encoder Representations from Transformers (BERT) as an example. As expected, we find that the fine-tuned models are close in parameter space to the pre-trained one, with the closeness varying from layer to layer. We show that it suffices to fine-tune only the most critical layers. Further, we find that there are surprisingly many good solutions in the set of sparsified versions of the pre-trained model. As a result, fine-tuning of huge language models can be achieved by simply setting a certain number of entries in certain layers of the pre-trained parameters to zero, saving both task-specific parameter storage and computational cost.",
+      "authors": [
+        "Evani Radiya-Dixit",
+        "Xin Wang"
+      ],
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2004.14129",
+      "pdf_url": "https://arxiv.org/pdf/2004.14129v1",
+      "arxiv_id": "2004.14129",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8043824675203544,
+      "score_parts": {
+        "dense": 0.9165072441101074,
+        "bm25": 0.7938247348081885,
+        "recency": 0.3535533905932738,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P8.c1",
+        "paper_id": "arxiv:2004.14129",
+        "field": "problem",
+        "text": "The paper investigates whether fine-tuning large pre-trained language models introduces only small differences in parameter space, allowing for reduced storage and computation.",
+        "evidence": "Does this mean that fine-tuning only introduces small differences from the pre-trained model in the parameter space? If so, can one avoid storing and computing an entire model for each task?",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states the investigation and findings about small parameter differences and storage/computation savings."
+      },
+      {
+        "claim_id": "P8.c2",
+        "paper_id": "arxiv:2004.14129",
+        "field": "problem",
+        "text": "The authors observe that the number of fine-tuning steps is typically five orders of magnitude lower than the total parameter count of the model.",
+        "evidence": "the number of fine-tuning steps is typically five orders of magnitude lower than the total parameter count.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt directly quotes the five orders of magnitude lower fine-tuning steps."
+      },
+      {
+        "claim_id": "P8.c3",
+        "paper_id": "arxiv:2004.14129",
+        "field": "method",
+        "text": "The authors propose fine-tuning huge language models by setting a certain number of entries in certain layers of the pre-trained parameters to zero.",
+        "evidence": "fine-tuning of huge language models can be achieved by simply setting a certain number of entries in certain layers of the pre-trained parameters to zero",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt proposes setting entries to zero in certain layers for sparsification."
+      },
+      {
+        "claim_id": "P8.c4",
+        "paper_id": "arxiv:2004.14129",
+        "field": "method",
+        "text": "The study uses Bidirectional Encoder Representations from Transformers (BERT) and the General Language Understanding Evaluation (GLUE) benchmark as the working example.",
+        "evidence": "We use Bidirectional Encoder Representations from Transformers (BERT, Devlin et al., 2018) and the General Language Understanding Evaluation (GLUE) benchmark (Wang et al., 2018) as a working example.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states BERT and GLUE are used as the working example."
+      },
+      {
+        "claim_id": "P8.c5",
+        "paper_id": "arxiv:2004.14129",
+        "field": "method",
+        "text": "The authors demonstrate that it suffices to fine-tune only the most critical layers of the model.",
+        "evidence": "We show that it suffices to fine-tune only the most critical layers.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states it suffices to fine\u2011tune only the most critical layers."
+      },
+      {
+        "claim_id": "P8.c6",
+        "paper_id": "arxiv:2004.14129",
+        "field": "results",
+        "text": "For complex tasks like MNLI and QQP, the model can be learned by clamping 12-13% of the pre-trained weights to zero.",
+        "evidence": "complicated tasks like MNLI and QQP can be learned by clamping 12-13% of the pre-trained weights to zero",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says MNLI and QQP can be learned by clamping 12\u201113% of weights to zero."
+      },
+      {
+        "claim_id": "P8.c7",
+        "paper_id": "arxiv:2004.14129",
+        "field": "results",
+        "text": "For simple tasks like MRPC and RTE, setting only 1-2% of the pre-trained weight entries to zero is sufficient to learn the task.",
+        "evidence": "for simple tasks like MRPC and RTE, setting only 1-2% of the pre-trained weight entries to zero suf\ufb01ces to learn the task",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says MRPC and RTE can be learned by setting only 1\u20112% of weights to zero."
+      },
+      {
+        "claim_id": "P8.c8",
+        "paper_id": "arxiv:2004.14129",
+        "field": "results",
+        "text": "Low-sparsity supermasks successfully learn to perform all tasks without noticeable degradation from the baseline performance.",
+        "evidence": "these low-sparsity supermasks successfully learn to perform all the tasks without noticeable degradation from baseline.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt claims low\u2011sparsity supermasks learn all tasks without noticeable degradation from baseline."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": [
+      "limitations"
+    ]
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2604.13368",
+      "title": "TLoRA+: A Low-Rank Parameter-Efficient Fine-Tuning Method for Large Language Models",
+      "abstract": "Fine-tuning large language models (LLMs) aims to adapt pre-trained models to specific tasks using relatively small and domain-specific datasets. Among Parameter-Efficient Fine-Tuning (PEFT) methods, Low-Rank Adaptation (LoRA) stands out by matching the performance of full fine-tuning while avoiding additional inference latency. In this paper, we propose a novel PEFT method that incorporates the TLoRA+ optimizer into the weight matrices of pre-trained models. The proposed approach not only preserves the efficiency of low-rank adaptation but also further enhances performance without significantly increasing computational cost. We conduct experiments on the GLUE benchmark across diverse model architectures. Numerical experiments consistently demonstrate the effectiveness and robustness of our proposed method.",
+      "authors": [
+        "Yarui Cao",
+        "Kai Liu"
+      ],
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2604.13368",
+      "pdf_url": "https://arxiv.org/pdf/2604.13368v1",
+      "arxiv_id": "2604.13368",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8040586643465135,
+      "score_parts": {
+        "dense": 0.890631914138794,
+        "bm25": 0.921074532516572,
+        "recency": 1.0,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P9.c1",
+        "paper_id": "arxiv:2604.13368",
+        "field": "problem",
+        "text": "The paper addresses the need to adapt pre-trained large language models to specific tasks using small datasets while maintaining efficiency.",
+        "evidence": "Fine-tuning large language models (LLMs) aims to adapt pre-trained models to specific tasks using relatively small and domain-specific datasets.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states the paper adapts LLMs to tasks with small datasets while preserving efficiency."
+      },
+      {
+        "claim_id": "P9.c2",
+        "paper_id": "arxiv:2604.13368",
+        "field": "problem",
+        "text": "The authors aim to enhance the performance of Low-Rank Adaptation (LoRA) without significantly increasing computational cost.",
+        "evidence": "The proposed approach not only preserves the efficiency of low-rank adaptation but also further enhances performance without significantly increasing computational cost.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says the method enhances performance without significantly increasing computational cost."
+      },
+      {
+        "claim_id": "P9.c3",
+        "paper_id": "arxiv:2604.13368",
+        "field": "method",
+        "text": "The authors propose a method that incorporates the TLoRA+ optimizer into the weight matrices of pre-trained models.",
+        "evidence": "In this paper, we propose a novel PEFT method that incorporates the TLoRA+ optimizer into the weight matrices of pre-trained models.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly mentions incorporating the tlora+ optimizer into weight matrices."
+      },
+      {
+        "claim_id": "P9.c4",
+        "paper_id": "arxiv:2604.13368",
+        "field": "method",
+        "text": "The method extends the standard LoRA framework from a two-matrix to a three-matrix decomposition to enhance expressive capacity.",
+        "evidence": "TLoRA (Islam, 2025) extends the standard LoRA framework from a two-matrix to a three-matrix decomposition as shown in Figure 1",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt describes extending LoRA from two- to three-matrix decomposition to enhance expressive capacity."
+      },
+      {
+        "claim_id": "P9.c5",
+        "paper_id": "arxiv:2604.13368",
+        "field": "method",
+        "text": "The TLoRA+ optimizer adjusts learning rates for the three matrices based on a derived ratio of approximately 1 : n^3/2 : n^1/2.",
+        "evidence": "Eq. (7) can be simplified as: \u03b7A : \u03b7B : \u03b7C \u2248 1 : n3/2 : n1/2.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states the ratio 1:n^(3/2):n^(1/2) and that the optimizer adjusts learning rates accordingly."
+      },
+      {
+        "claim_id": "P9.c6",
+        "paper_id": "arxiv:2604.13368",
+        "field": "results",
+        "text": "Experiments on the GLUE benchmark demonstrate that the proposed method is effective and robust across diverse model architectures.",
+        "evidence": "We conduct experiments on the GLUE benchmark across diverse model architectures. Numerical experiments consistently demonstrate the effectiveness and robustness of our proposed method.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt reports experiments on GLUE across diverse architectures and claims effectiveness and robustness."
+      },
+      {
+        "claim_id": "P9.c7",
+        "paper_id": "arxiv:2604.13368",
+        "field": "results",
+        "text": "The proposed method achieves its most significant performance gains at higher ranks compared to LoRA and TLoRA.",
+        "evidence": "While LoRA remains a competitive baseline, our approach achieves its most significant performance gains at higher ranks.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt notes that the method\u2019s most significant gains occur at higher ranks compared to LoRA and TLoRA."
+      },
+      {
+        "claim_id": "P9.c8",
+        "paper_id": "arxiv:2604.13368",
+        "field": "results",
+        "text": "Increasing the ratio beyond the standard 1.0 baseline significantly accelerates convergence and improves performance in early training epochs.",
+        "evidence": "increasing the ratio beyond the standard 1.0 baseline significantly accelerates convergence and improves performance.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt describes that ratios above 1.0 accelerate convergence and improve early\u2011epoch performance across architectures."
+      },
+      {
+        "claim_id": "P9.c9",
+        "paper_id": "arxiv:2604.13368",
+        "field": "limitations",
+        "text": "The authors state that it remains unaddressed whether the method can be adapted to convolutional layers.",
+        "evidence": "Can our approach be adapted to convolutional layers to improve performance across various tasks?",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly lists adapting to convolutional layers as an unaddressed question."
+      },
+      {
+        "claim_id": "P9.c10",
+        "paper_id": "arxiv:2604.13368",
+        "field": "limitations",
+        "text": "The authors note that it is unaddressed whether the method yields similar benefits when combined with quantization.",
+        "evidence": "Additionally, does our method yield similar benefits when combined with quantization?",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly lists the quantization question as unaddressed."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": []
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2106.04647",
+      "title": "Compacter: Efficient Low-Rank Hypercomplex Adapter Layers",
+      "abstract": "Adapting large-scale pretrained language models to downstream tasks via fine-tuning is the standard method for achieving state-of-the-art performance on NLP benchmarks. However, fine-tuning all weights of models with millions or billions of parameters is sample-inefficient, unstable in low-resource settings, and wasteful as it requires storing a separate copy of the model for each task. Recent work has developed parameter-efficient fine-tuning methods, but these approaches either still require a relatively large number of parameters or underperform standard fine-tuning. In this work, we propose Compacter, a method for fine-tuning large-scale language models with a better trade-off between task performance and the number of trainable parameters than prior work. Compacter accomplishes this by building on top of ideas from adapters, low-rank optimization, and parameterized hypercomplex multiplication layers. Specifically, Compacter inserts task-specific weight matrices into a pretrained model's weights, which are computed efficiently as a sum of Kronecker products between shared \"slow\" weights and \"fast\" rank-one matrices defined per Compacter layer. By only training 0.047% of a pretrained model's parameters, Compacter performs on par with standard fine-tuning on GLUE and outperforms standard fine-tuning on SuperGLUE and low-resource settings. Our code is publicly available at~\\url{https://github.com/rabeehk/compacter}.",
+      "authors": [
+        "Rabeeh Karimi Mahabadi",
+        "James Henderson",
+        "Sebastian Ruder"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2106.04647",
+      "pdf_url": "https://arxiv.org/pdf/2106.04647v2",
+      "arxiv_id": "2106.04647",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.802952798600375,
+      "score_parts": {
+        "dense": 0.8701369762420654,
+        "bm25": 0.867184714097142,
+        "recency": 0.42044820762685725,
+        "influence": 0.11694884962672651,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P10.c1",
+        "paper_id": "arxiv:2106.04647",
+        "field": "problem",
+        "text": "The paper addresses the issue that fine-tuning all weights of large-scale pretrained language models is sample-inefficient, unstable in low-resource settings, and wasteful due to storage costs.",
+        "evidence": "fine-tuning all weights of models with millions or billions of parameters is sample-inefficient, unstable in low-resource settings, and wasteful as it requires storing a separate copy of the model for each task",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states the issues of sample inefficiency, instability, and storage waste when fine-tuning all weights."
+      },
+      {
+        "claim_id": "P10.c2",
+        "paper_id": "arxiv:2106.04647",
+        "field": "problem",
+        "text": "Existing parameter-efficient fine-tuning methods either require a relatively large number of parameters or underperform standard fine-tuning.",
+        "evidence": "these approaches either still require a relatively large number of parameters or underperform standard fine-tuning",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states that existing parameter-efficient methods either need many parameters or underperform standard fine-tuning."
+      },
+      {
+        "claim_id": "P10.c3",
+        "paper_id": "arxiv:2106.04647",
+        "field": "method",
+        "text": "Compacter inserts task-specific weight matrices into a pretrained model's weights, computed as a sum of Kronecker products between shared 'slow' weights and 'fast' rank-one matrices.",
+        "evidence": "Compacter inserts task-specific weight matrices into a pretrained model's weights, which are computed efficiently as a sum of Kronecker products between shared \"slow\" weights and \"fast\" rank-one matrices defined per Compacter layer",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt describes Compacter inserting task-specific matrices computed as sums of Kronecker products between shared slow weights and fast rank-one matrices."
+      },
+      {
+        "claim_id": "P10.c4",
+        "paper_id": "arxiv:2106.04647",
+        "field": "method",
+        "text": "The method builds on ideas from adapters, low-rank optimization, and parameterized hypercomplex multiplication layers.",
+        "evidence": "Compacter accomplishes this by building on top of ideas from adapters, low-rank optimization, and parameterized hypercomplex multiplication layers",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt says the method builds on adapters, low-rank optimization, and hypercomplex multiplication layers."
+      },
+      {
+        "claim_id": "P10.c5",
+        "paper_id": "arxiv:2106.04647",
+        "field": "results",
+        "text": "Compacter trains only 0.047% of a pretrained model's parameters while performing on par with standard fine-tuning on GLUE.",
+        "evidence": "By only training 0.047% of a pretrained model's parameters, Compacter performs on par with standard fine-tuning on GLUE",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly states Compacter trains 0.047% of parameters and performs on par with standard fine-tuning on GLUE."
+      },
+      {
+        "claim_id": "P10.c6",
+        "paper_id": "arxiv:2106.04647",
+        "field": "results",
+        "text": "Compacter outperforms standard fine-tuning on SuperGLUE and in low-resource settings.",
+        "evidence": "outperforms standard fine-tuning on SuperGLUE and low-resource settings",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly says Compacter outperforms standard fine-tuning on SuperGLUE and low-resource settings."
+      },
+      {
+        "claim_id": "P10.c7",
+        "paper_id": "arxiv:2106.04647",
+        "field": "results",
+        "text": "In the GLUE experiments using T5BASE, Compacter (n=4) achieved an average score of 86.50, matching the T5BASE baseline, while training only 0.073% of parameters.",
+        "evidence": "COMPACTER (n = 4) 1.004 0.073% 63.75 93.00 89.22/92.31 90.23/",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "PARTIAL",
+        "judge_reason": "The excerpt lists Compacter (n=4) training 0.073% of parameters and an average score of 86.62, not 86.50, and does not mention matching the baseline."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": [
+      "limitations"
+    ]
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2305.14314",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "abstract": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) double quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) paged optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training.",
+      "authors": [
+        "Tim Dettmers",
+        "Artidoro Pagnoni",
+        "Ari Holtzman",
+        "Luke Zettlemoyer"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2305.14314",
+      "pdf_url": "https://arxiv.org/pdf/2305.14314v1",
+      "arxiv_id": "2305.14314",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8013441449490899,
+      "score_parts": {
+        "dense": 0.8048186302185059,
+        "bm25": 0.32966615746327893,
+        "recency": 0.5946035575013605,
+        "influence": 0.7976120839028574,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P11.c1",
+        "paper_id": "arxiv:2305.14314",
+        "field": "problem",
+        "text": "The paper addresses the high memory usage required for finetuning large language models, aiming to reduce it enough to finetune a 65B parameter model on a single 48GB GPU.",
+        "evidence": "reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states memory reduction to finetune 65B on 48GB GPU."
+      },
+      {
+        "claim_id": "P11.c2",
+        "paper_id": "arxiv:2305.14314",
+        "field": "method",
+        "text": "QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters (LoRA).",
+        "evidence": "QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA)",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states gradients backprop through frozen 4-bit quantized model into LoRA."
+      },
+      {
+        "claim_id": "P11.c3",
+        "paper_id": "arxiv:2305.14314",
+        "field": "method",
+        "text": "The method introduces 4-bit NormalFloat (NF4), double quantization, and paged optimizers to save memory without sacrificing performance.",
+        "evidence": "(a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) double quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) paged optimziers to manage memory spikes",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt lists NF4, double quantization, paged optimizers as memory\u2011saving innovations."
+      },
+      {
+        "claim_id": "P11.c4",
+        "paper_id": "arxiv:2305.14314",
+        "field": "results",
+        "text": "The best model family, Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT.",
+        "evidence": "Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt claims Guanaco outperforms all previous openly released models on Vicuna, 99.3% ChatGPT."
+      },
+      {
+        "claim_id": "P11.c5",
+        "paper_id": "arxiv:2305.14314",
+        "field": "results",
+        "text": "Guanaco 33B and 65B models outperform all models besides GPT-4 on the Vicuna and OA benchmarks and perform comparably to ChatGPT.",
+        "evidence": "Guanaco 33B and 65B models outperform all models besides GPT-4 on the Vicuna and OA benchmarks and that they perform comparably to ChatGPT",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states Guanaco 33B/65B outperform all models except GPT-4 on Vicuna/OA and are comparable to ChatGPT."
+      },
+      {
+        "claim_id": "P11.c6",
+        "paper_id": "arxiv:2305.14314",
+        "field": "limitations",
+        "text": "The authors state that they did not evaluate on other benchmarks such as BigBench, RAFT, and HELM, so it is not ensured that evaluations generalize to these.",
+        "evidence": "we did not evaluate on other benchmarks such as BigBench, RAFT, and HELM, and it is not ensured that our evaluations generalize to these benchmarks",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt confirms no evaluation on BigBench, RAFT, HELM and notes lack of generalization."
+      },
+      {
+        "claim_id": "P11.c7",
+        "paper_id": "arxiv:2305.14314",
+        "field": "limitations",
+        "text": "The authors note that they only performed a limited responsible AI evaluation of Guanaco and did not evaluate different bit-precisions or adapter methods.",
+        "evidence": "another limitation is that we only do a limited responsible AI evaluation of Guanaco... An additional limitation is that we did not evaluate different bit-precisions, such as using 3-bit base models, or different adapter methods",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt mentions limited responsible AI evaluation of Guanaco and lack of evaluation of other bit\u2011precisions or adapter methods."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": []
+  },
+  {
+    "paper": {
+      "paper_id": "arxiv:2505.14826",
+      "title": "FisherSFT: Data-Efficient Supervised Fine-Tuning of Language Models Using Information Gain",
+      "abstract": "Supervised fine-tuning (SFT) is a standard approach to adapting large language models (LLMs) to new domains. In this work, we improve the statistical efficiency of SFT by selecting an informative subset of training examples. Specifically, for a fixed budget of training examples, which determines the computational cost of fine-tuning, we determine the most informative ones. The key idea in our method is to select examples that maximize information gain, measured by the Hessian of the log-likelihood of the LLM. We approximate it efficiently by linearizing the LLM at the last layer using multinomial logistic regression models. Our approach is computationally efficient, analyzable, and performs well empirically. We demonstrate this on several problems, and back our claims with both quantitative results and an LLM evaluation.",
+      "authors": [
+        "Rohan Deb",
+        "Kiran Thekumparampil",
+        "Kousha Kalantari",
+        "Gaurush Hiranandani",
+        "Shoham Sabach",
+        "Branislav Kveton"
+      ],
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.14826",
+      "pdf_url": "https://arxiv.org/pdf/2505.14826v1",
+      "arxiv_id": "2505.14826",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.800297834505407,
+      "score_parts": {
+        "dense": 0.8975935578346252,
+        "bm25": 0.8483590983328021,
+        "recency": 0.8408964152537145,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    "claims": [
+      {
+        "claim_id": "P12.c1",
+        "paper_id": "arxiv:2505.14826",
+        "field": "problem",
+        "text": "The paper addresses the challenge of improving the statistical efficiency of supervised fine-tuning (SFT) for large language models by selecting an informative subset of training examples within a fixed computational budget.",
+        "evidence": "In this work, we improve the statistical efficiency of SFT by selecting an informative subset of training examples.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt explicitly states the method improves statistical efficiency by selecting an informative subset within a fixed budget."
+      },
+      {
+        "claim_id": "P12.c2",
+        "paper_id": "arxiv:2505.14826",
+        "field": "problem",
+        "text": "The authors aim to determine the most informative training examples to minimize the computational cost of fine-tuning while maintaining model quality.",
+        "evidence": "for a fixed budget of training examples, which determines the computational cost of fine-tuning, we determine the most informative ones.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "PARTIAL",
+        "judge_reason": "Excerpt mentions selecting informative examples for a fixed budget but does not explicitly state maintaining model quality."
+      },
+      {
+        "claim_id": "P12.c3",
+        "paper_id": "arxiv:2505.14826",
+        "field": "method",
+        "text": "The proposed method, FisherSFT, selects examples that maximize information gain measured by the Hessian of the log-likelihood of the LLM.",
+        "evidence": "The key idea in our method is to select examples that maximize information gain, measured by the Hessian of the log-likelihood of the LLM.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt states the method selects examples maximizing information gain measured by the Hessian of the log-likelihood."
+      },
+      {
+        "claim_id": "P12.c4",
+        "paper_id": "arxiv:2505.14826",
+        "field": "method",
+        "text": "The method approximates the Hessian efficiently by linearizing the LLM at the last layer using multinomial logistic regression models.",
+        "evidence": "We approximate it efficiently by linearizing the LLM at the last layer using multinomial logistic regression models.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "Excerpt describes approximating the Hessian by linearizing the LLM at the last layer using multinomial logistic regression."
+      },
+      {
+        "claim_id": "P12.c5",
+        "paper_id": "arxiv:2505.14826",
+        "field": "method",
+        "text": "The algorithm greedily chooses sentences with tokens that are jointly most informative, leveraging the monotonicity and submodularity of the objective.",
+        "evidence": "our algorithm greedily chooses sentences with tokens that are jointly most informative.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt explicitly states the algorithm greedily chooses sentences with tokens that are jointly most informative, using monotonicity and submodularity."
+      },
+      {
+        "claim_id": "P12.c6",
+        "paper_id": "arxiv:2505.14826",
+        "field": "results",
+        "text": "In synthetic experiments, FisherSFT performs better than all baselines in both maximum and mean prediction error metrics, demonstrating higher sample efficiency.",
+        "evidence": "FisherSFT performs better than all baselines in both metrics. In most regimes, FisherSFT is much more sample efficient than the best baseline.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The excerpt reports that FisherSFT outperforms all baselines in both maximum and mean prediction error metrics in synthetic experiments, noting higher sample efficiency."
+      },
+      {
+        "claim_id": "P12.c7",
+        "paper_id": "arxiv:2505.14826",
+        "field": "results",
+        "text": "When fine-tuning GPT-2 on the Shakespeare dataset, FisherSFT was preferred over the Uniform sampling baseline in 0.80 of the comparisons when 100 sentences were used.",
+        "evidence": "vs Uniform 0.80 0.56 0.60 0.59 0.64 0.74",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "SUPPORTED",
+        "judge_reason": "The table in the excerpt lists a 0.80 fraction for FisherSFT vs Uniform at 100 sentences, matching the claim."
+      },
+      {
+        "claim_id": "P12.c8",
+        "paper_id": "arxiv:2505.14826",
+        "field": "results",
+        "text": "The authors report that the prediction error of their model decreases at a rate of O~(dL/\u221an), where n is the number of chosen sentences.",
+        "evidence": "the prediction error of our model decreases at rate \u02dcO(dL/\u221an), where n is the number of chosen sentences.",
+        "grounded": true,
+        "match_score": 100.0,
+        "judge_label": "UNSUPPORTED",
+        "judge_reason": "The excerpt cites a rate of o(dl/n), not O~(dL/\u221an), contradicting the claim."
+      }
+    ],
+    "text_source": "fulltext",
+    "not_stated": [
+      "limitations"
+    ]
+  }
+]

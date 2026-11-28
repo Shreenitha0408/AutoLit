@@ -1,0 +1,593 @@
+{
+  "sentences": [
+    {
+      "sentence": "The challenge of efficiently adapting large pre-trained models to downstream tasks has driven the development of parameter-efficient fine-tuning methods that avoid the high storage and computational costs of full fine-tuning [1, 3, 10].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P1.c1",
+        "P1.c2",
+        "P3.c2",
+        "P10.c1"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements are directly backed by cited claims."
+    },
+    {
+      "sentence": "Hu et al. (2021) introduced Low-Rank Adaptation (LoRA), which freezes pre-trained weights and injects trainable rank decomposition matrices into Transformer layers, thereby reducing trainable parameters by 10,000 times and GPU memory requirements by 3 times compared to full fine-tuning of GPT-3 175B [1].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P1.c3",
+        "P1.c4"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Claims match the sentence details."
+    },
+    {
+      "sentence": "This approach eliminates additional inference latency by allowing weight matrices to be explicitly computed and stored, a distinct advantage over adapter layers which introduce latency in short-sequence scenarios [1].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P1.c5",
+        "P1.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Inference latency claim and comparison to adapters are supported."
+    },
+    {
+      "sentence": "While LoRA achieves performance on par with or better than full fine-tuning across various architectures, the authors note that the selection of weight matrices for adaptation relies largely on heuristics [1].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P1.c6",
+        "P1.c9"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Performance and heuristic reliance are cited."
+    },
+    {
+      "sentence": "Zhang et al. (2023) proposed AdaLoRA, which adaptively allocates the parameter budget among weight matrices based on importance scores derived from singular value decomposition, sensitivity smoothing, and uncertainty quantification [3].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P3.c1",
+        "P3.c3",
+        "P3.c4",
+        "P3.c5"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Adaptive allocation and importance metrics are cited."
+    },
+    {
+      "sentence": "Unlike standard methods that ignore the varying importance of weight matrices, AdaLoRA prunes singular values of unimportant updates, achieving better or comparable performance on GLUE datasets with significantly lower parameter budgets, such as 0.16% for SQuADv2.0 [3].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P3.c1",
+        "P3.c6",
+        "P3.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Pruning, performance, and low-budget claim are cited."
+    },
+    {
+      "sentence": "Similarly, Cao and Liu (2026) extended the LoRA framework from a two-matrix to a three-matrix decomposition to enhance expressive capacity, incorporating the TLoRA+ optimizer which adjusts learning rates based on a specific ratio to accelerate convergence [9].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P9.c2",
+        "P9.c3",
+        "P9.c4",
+        "P9.c5"
+      ],
+      "label": "PARTIAL",
+      "reason": "Adds acceleration claim not in cited claims and omits specific ratio details."
+    },
+    {
+      "sentence": "Their experiments on the GLUE benchmark indicate that this method is robust across diverse architectures and yields significant performance gains at higher ranks compared to standard LoRA [9].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P9.c6",
+        "P9.c7"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements match cited claims."
+    },
+    {
+      "sentence": "Mahabadi et al. (2021) developed Compacter, which inserts task-specific weight matrices computed as sums of Kronecker products, training only 0.047% of a model's parameters while matching standard fine-tuning on GLUE and outperforming it in low-resource settings [10].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P10.c3",
+        "P10.c5",
+        "P10.c6"
+      ],
+      "label": "PARTIAL",
+      "reason": "Missing mention of SuperGLUE; otherwise matches."
+    },
+    {
+      "sentence": "In a different direction, Dettmers et al. (2023) introduced QLoRA, which backpropagates gradients through a frozen, 4-bit quantized model into LoRA adapters, utilizing 4-bit NormalFloat and double quantization to enable fine-tuning of 65B parameter models on a single 48GB GPU [11].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P11.c1",
+        "P11.c2",
+        "P11.c3"
+      ],
+      "label": "PARTIAL",
+      "reason": "Omitted paged optimizers and performance claim; otherwise matches."
+    },
+    {
+      "sentence": "While QLoRA-based models like Guanaco have demonstrated strong performance on the Vicuna benchmark, the authors acknowledge limitations regarding the generalization of their evaluations to other benchmarks and the lack of comparison with different adapter methods [11].",
+      "theme": "Low-Rank and Adapter Methods",
+      "claim_ids": [
+        "P11.c4",
+        "P11.c6",
+        "P11.c7"
+      ],
+      "label": "PARTIAL",
+      "reason": "Lacks quantitative performance detail and bit-precision/AI evaluation; otherwise matches."
+    },
+    {
+      "sentence": "Sparse and partial parameter tuning methods aim to address the high computational costs associated with training and deploying large pre-trained models by modifying only a small subset of parameters [5, 7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P5.c1",
+        "P7.c1"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Matches cited claim about modifying a small subset; omission of difficulty claim does not invalidate."
+    },
+    {
+      "sentence": "Radiya-Dixit and Wang (2020) investigate whether fine-tuning introduces only small differences in parameter space, noting that the number of fine-tuning steps is typically five orders of magnitude lower than the total parameter count [8].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P8.c1",
+        "P8.c2"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements match the cited claims."
+    },
+    {
+      "sentence": "Their approach involves setting a certain number of entries in specific layers of pre-trained parameters to zero, demonstrating that it suffices to fine-tune only the most critical layers [8].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P8.c3",
+        "P8.c5"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements match the cited claims."
+    },
+    {
+      "sentence": "Using BERT and the GLUE benchmark, they found that for complex tasks like MNLI and QQP, clamping 12-13% of pre-trained weights to zero allows the model to be learned, whereas for simpler tasks like MRPC and RTE, setting only 1-2% of weight entries to zero is sufficient [8].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P8.c4",
+        "P8.c6",
+        "P8.c7"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements match the cited claims."
+    },
+    {
+      "sentence": "These low-sparsity supermasks successfully perform all tasks without noticeable degradation from baseline performance [8].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P8.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements match the cited claims."
+    },
+    {
+      "sentence": "In contrast, Ben-Zaken et al. (2021) propose BitFit, a sparse fine-tuning method that freezes most transformer-encoder parameters and trains only the bias-terms and the task-specific classification layer [5].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P5.c3"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements match the cited claims."
+    },
+    {
+      "sentence": "This method is designed to change the same set of parameters for every task, enabling tasks to arrive in a stream without simultaneous access to all datasets [5].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P5.c4"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements match the cited claims."
+    },
+    {
+      "sentence": "On the GLUE benchmark using BERT-Large, BitFit achieves an average score of 84.2, which is competitive with Full-FT's 84.1 while using only 0.08% of the parameters [5].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P5.c5"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Matches cited claim exactly."
+    },
+    {
+      "sentence": "The authors also find that the generalization gap is substantially smaller for BitFit models compared to full fine-tuning models [5].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P5.c6"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Matches cited claim exactly."
+    },
+    {
+      "sentence": "However, BitFit outperforms Full-FT in the smaller-data regime on SQuAD v1.0, but this trend reverses when more training data is available, with BitFit performance being worse than Full-FT in such scenarios [5].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P5.c7",
+        "P5.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Matches cited claim exactly."
+    },
+    {
+      "sentence": "More recently, Ansell et al. (2024) address the issue that existing parameter-efficient sparse fine-tuning methods have memory requirements that increase proportionally to the size of the LLMs [7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P7.c2"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Matches cited claim exactly."
+    },
+    {
+      "sentence": "They propose SpIEL, a method that maintains an array of parameter indices and their deltas relative to pretrained values, iterating over updating active deltas, pruning indices based on delta magnitude changes, and regrowing indices [7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P7.c3",
+        "P7.c4"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Matches cited claim exactly."
+    },
+    {
+      "sentence": "The authors explore two criteria for regrowth: accumulated gradients of candidate parameters or approximate momenta estimated using the SM3 optimizer [7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P7.c5"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Matches cited claim exactly."
+    },
+    {
+      "sentence": "SpIEL is often superior to popular parameter-efficient fine-tuning methods like LoRA in terms of performance, with SpIEL-AG being superior in 5 out of the 6 combinations of scales and instruction tuning datasets tested [7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P7.c6",
+        "P7.c7"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Sentence matches both cited claims exactly."
+    },
+    {
+      "sentence": "Furthermore, SpIEL is compatible with both quantization and efficient optimizers to facilitate scaling to larger model sizes [7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P7.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Sentence matches the cited claim."
+    },
+    {
+      "sentence": "However, the authors note that hyperparameters chosen for SpIEL on Flan v2 may not transfer well to Tulu v2 due to its larger size and different task distribution [7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P7.c9"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Sentence matches the cited claim."
+    },
+    {
+      "sentence": "Additionally, full fine-tuning vastly outperforms all PEFT methods on GSM and HumanEval when fine-tuned on Tulu v2 [7].",
+      "theme": "Sparse and Partial Parameter Tuning",
+      "claim_ids": [
+        "P7.c10"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Sentence matches the cited claim."
+    },
+    {
+      "sentence": "Li and Liang (2021) address the issue that fine-tuning typically requires storing a full copy of parameters for each task by proposing prefix-tuning, which keeps language model parameters frozen while optimizing a small continuous task-specific vector [2].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P2.c1",
+        "P2.c2"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Sentence matches both cited claims."
+    },
+    {
+      "sentence": "This method allows subsequent tokens to attend to the optimized prefix as if it were virtual tokens, enabling the model to learn only 0.1% of the parameters while obtaining comparable performance to full fine-tuning in full data settings [2].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P2.c3",
+        "P2.c4"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Sentence matches both cited claims."
+    },
+    {
+      "sentence": "In low-data regimes, prefix-tuning outperforms fine-tuning by an average of 2.9 BLEU points, although it slightly underperforms on ROUGE metrics for summarization tasks on the XSUM dataset [2].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P2.c5",
+        "P2.c6"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches both cited claims."
+    },
+    {
+      "sentence": "Complementing parameter-efficient approaches, Oliver and Wang (2024) focus on data efficiency and hyperparameter optimization to mitigate the time and expense associated with collecting and annotating large datasets [6].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P6.c1",
+        "P6.c2"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence reflects both cited claims about data efficiency, hyperparameter optimization, and the cost of dataset collection."
+    },
+    {
+      "sentence": "Their proposed Bayesian hyperparameter optimization method evaluates models at 20% of total training time to predict final performance, optimizing six key hyperparameters of the LoRA fine-tuning process [6].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P6.c3",
+        "P6.c4"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence states the Bayesian method and the six hyperparameters, matching both cited claims."
+    },
+    {
+      "sentence": "Using a dataset of 5,000 re-weighted web pages, the authors found that fine-tuning with as few as 200 samples improved model accuracy from 70% to 88% in a product attribute extraction task, while identifying a saturation point of approximately 6,500 samples beyond which additional data yields diminishing returns [6].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P6.c5",
+        "P6.c6",
+        "P6.c7"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All three cited claims about dataset, accuracy improvement, and saturation point are included."
+    },
+    {
+      "sentence": "Although the approach led to a 2% improvement in accuracy over baseline models, the authors note that some configurations produced non-functioning models with 0 accuracy during the exploration phase [6].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P6.c8",
+        "P6.c9"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The 2% accuracy gain and 0 accuracy configurations are directly supported by the cited claims."
+    },
+    {
+      "sentence": "Deb et al. (2025) further address the challenge of improving statistical efficiency by selecting an informative subset of training examples within a fixed computational budget [12].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P12.c1",
+        "P12.c2"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence aligns with the cited claim about selecting an informative subset within a fixed budget; the second claim is also consistent."
+    },
+    {
+      "sentence": "Their proposed method, FisherSFT, selects examples that maximize information gain measured by the Hessian of the log-likelihood, approximating the Hessian efficiently by linearizing the LLM at the last layer [12].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P12.c3",
+        "P12.c4"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements in sentence 0 are backed by cited claims."
+    },
+    {
+      "sentence": "By greedily choosing sentences with jointly most informative tokens, the algorithm leverages the monotonicity and submodularity of the objective [12].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P12.c5"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements in sentence 1 are backed by cited claims."
+    },
+    {
+      "sentence": "In synthetic experiments, FisherSFT performs better than all baselines in maximum and mean prediction error metrics, and when fine-tuning GPT-2 on the Shakespeare dataset, it was preferred over uniform sampling in 0.80 of comparisons using 100 sentences [12].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P12.c6",
+        "P12.c7"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements in sentence 2 are backed by cited claims."
+    },
+    {
+      "sentence": "The authors report that the prediction error decreases at a rate of O~(dL/\u221an), where n is the number of chosen sentences [12].",
+      "theme": "Prompt and Data Optimization",
+      "claim_ids": [
+        "P12.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements in sentence 3 are backed by cited claims."
+    },
+    {
+      "sentence": "Szep et al. (2024) address the challenge of fine-tuning large language models in scenarios characterized by limited data, such as low-resource languages and specialized domains [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c1"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements in sentence 4 are backed by cited claims."
+    },
+    {
+      "sentence": "To facilitate effective adaptation under data scarcity, the authors systematically review parameter-efficient fine-tuning techniques, domain adaptation methods, and model specialization strategies aimed at lowering training and deployment costs [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c2",
+        "P4.c3"
+      ],
+      "label": "SUPPORTED",
+      "reason": "All factual elements in sentence 5 are backed by cited claims."
+    },
+    {
+      "sentence": "Additionally, the survey examines preference alignment approaches that guide model behavior using limited human or synthetic feedback, with an emphasis on sample and compute efficiency [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c4"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches the cited claim."
+    },
+    {
+      "sentence": "The paper highlights empirical trade-offs and selection criteria for choosing techniques based on task constraints, including model scaling and the mitigation of catastrophic forgetting [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c5"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches the cited claim."
+    },
+    {
+      "sentence": "In terms of results, the authors report that a small number of high-quality, diverse examples outperforms larger, noisier datasets, noting that SPIN matches 50k-sample performance using just 1.8k examples [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c6"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches the cited claim."
+    },
+    {
+      "sentence": "Furthermore, the study notes that DPO alignment begins to hurt downstream performance after a single epoch, and that preference-aligned models often produce longer outputs than those trained with supervised fine-tuning alone [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c7"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches the cited claim."
+    },
+    {
+      "sentence": "Model merging is also reported to be effective for low-resource languages, where merging models with complementary capabilities outperforms conventional continued pre-training followed by supervised fine-tuning [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches the cited claim."
+    },
+    {
+      "sentence": "Despite these contributions, the authors state that the effects of alignment strategies on downstream outcomes remain underexplored, particularly in relation to model scale, output style, and non-English settings [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c9"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches the cited claim."
+    },
+    {
+      "sentence": "The paper also identifies that current benchmarks often fall short for assessing real-world applicability, especially for non-English and domain-specific tasks [4].",
+      "theme": "Surveys and Practical Guides",
+      "claim_ids": [
+        "P4.c10"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence exactly matches the cited claim."
+    },
+    {
+      "sentence": "Hu et al. (2021) acknowledge that their selection of weight matrices for LoRA relies heavily on heuristics [1].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P1.c9"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence reflects the cited claim that the authors rely on heuristics for selecting weight matrices."
+    },
+    {
+      "sentence": "Similarly, Ansell et al. (2024) note that hyperparameters optimized for SpIEL on Flan v2 may not transfer effectively to Tulu v2 due to differences in model size and task distribution [7].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P7.c9"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence accurately conveys the cited claim about hyperparameters not transferring well due to size and task distribution."
+    },
+    {
+      "sentence": "Cao and Liu (2026) identify specific unaddressed questions regarding the adaptability of their method to convolutional layers and its compatibility with quantization [9].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P9.c9",
+        "P9.c10"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence captures both cited unaddressed questions about convolutional layers and quantization."
+    },
+    {
+      "sentence": "Dettmers et al. (2023) state that their evaluations did not include benchmarks such as BigBench, RAFT, and HELM, meaning generalization to these datasets is not ensured, and they performed only a limited responsible AI evaluation without testing different bit-precisions or adapter methods [11].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P11.c6",
+        "P11.c7"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence fully reflects the cited claims about missing benchmarks and limited responsible AI evaluation."
+    },
+    {
+      "sentence": "Oliver and Wang (2024) report that certain fine-tuning configurations resulted in non-functioning models with zero accuracy, particularly during the exploration phase [6].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P6.c9"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence matches the cited claim regarding non-functioning models with zero accuracy during exploration."
+    },
+    {
+      "sentence": "Ben-Zaken et al. (2021) report that BitFit performance is inferior to Full-FT when larger amounts of training data are available [5].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P5.c8"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence matches the cited claim exactly."
+    },
+    {
+      "sentence": "Ansell et al. (2024) observe that full fine-tuning significantly outperforms all PEFT methods on GSM and HumanEval when applied to Tulu v2 [7].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P7.c10"
+      ],
+      "label": "SUPPORTED",
+      "reason": "The sentence accurately reflects the cited claim, with no added or overstated content."
+    },
+    {
+      "sentence": "Szep et al. (2024) argue that current benchmarks are often insufficient for assessing real-world applicability, especially in non-English and domain-specific contexts, and that the effects of alignment strategies on downstream outcomes remain underexplored in relation to model scale, output style, and non-English settings [4].",
+      "theme": "Limitations reported by the authors",
+      "claim_ids": [
+        "P4.c9",
+        "P4.c10"
+      ],
+      "label": "SUPPORTED",
+      "reason": "Both cited claims are fully represented in the sentence."
+    }
+  ],
+  "dropped": [
+    {
+      "theme": "Low-Rank and Adapter Methods",
+      "sentence": "Subsequent research has sought to refine these low-rank approaches by addressing the uniform distribution of parameter budgets.",
+      "reason": "no citation"
+    },
+    {
+      "theme": "Low-Rank and Adapter Methods",
+      "sentence": "Beyond low-rank decomposition, other parameter-efficient strategies have focused on hypercomplex multiplication and quantization.",
+      "reason": "no citation"
+    },
+    {
+      "theme": "Prompt and Data Optimization",
+      "sentence": "Recent research has focused on optimizing the data and hyperparameters required for fine-tuning large language models to reduce computational overhead.",
+      "reason": "no citation"
+    },
+    {
+      "theme": "Limitations reported by the authors",
+      "sentence": "Several authors highlight methodological constraints and generalization issues in their respective fine-tuning approaches.",
+      "reason": "no citation"
+    },
+    {
+      "theme": "Limitations reported by the authors",
+      "sentence": "Other limitations pertain to the scope of evaluation and the robustness of the resulting models.",
+      "reason": "no citation"
+    },
+    {
+      "theme": "Limitations reported by the authors",
+      "sentence": "Finally, authors discuss the relative performance of their methods against full fine-tuning and the applicability of current benchmarks.",
+      "reason": "no citation"
+    }
+  ]
+}

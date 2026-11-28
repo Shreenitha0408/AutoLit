@@ -36,11 +36,12 @@ class RetrievalConfig:
     sources: tuple = ("arxiv",)
     w_dense: float = 0.45
     w_bm25: float = 0.2
-    w_recency: float = 0.1
+    w_recency: float = 0.0           # 0 by default: recency demotes foundational papers
+                                     # (see results/retrieval); use --recency for "recent advances"
     w_influence: float = 0.25        # citation count if known, else in-pool mention count
     recency_half_life: float = 4.0   # years
     llm_rerank: bool = True
-    llm_rerank_top: int = 60
+    llm_rerank_top: int = 50
     w_llm: float = 0.5               # weight of LLM relevance in the final mix
     top_k: int = 20
     extra: dict = field(default_factory=dict)
@@ -52,9 +53,17 @@ def _embedder():
     return SentenceTransformer(EMBED_MODEL, device="cpu")
 
 
+_EMB_CACHE: dict[str, np.ndarray] = {}
+
+
 def embed(texts: list[str]) -> np.ndarray:
-    return _embedder().encode(texts, normalize_embeddings=True, batch_size=32,
-                              show_progress_bar=False)
+    """Normalised embeddings, memoised per text so repeated scoring of a pool is cheap."""
+    missing = list(dict.fromkeys(t for t in texts if t not in _EMB_CACHE))
+    if missing:
+        vecs = _embedder().encode(missing, normalize_embeddings=True, batch_size=32,
+                                  show_progress_bar=False)
+        _EMB_CACHE.update(zip(missing, vecs))
+    return np.stack([_EMB_CACHE[t] for t in texts])
 
 
 def tokenize(text: str) -> list[str]:
@@ -197,21 +206,44 @@ Papers:
 Return JSON: {{"ratings": [{{"id": <number>, "score": <0-3>}}, ...]}} with one entry per paper."""
 
 
+def _ratings_cache(topic: str, llm: LLM) -> Path:
+    import hashlib
+    d = Path(".cache/ratings") / re.sub(r"[^\w.-]", "_", llm.model)
+    d.mkdir(parents=True, exist_ok=True)
+    return d / (hashlib.sha256(topic.encode()).hexdigest()[:20] + ".json")
+
+
 def llm_rerank(topic: str, ranked: list[Paper], llm: LLM, cfg: RetrievalConfig,
-               batch: int = 10) -> list[Paper]:
+               batch: int = 12) -> list[Paper]:
+    """Rate the top `llm_rerank_top` papers 0-3 for relevance and mix that into the score.
+
+    Ratings are cached per (model, topic, paper), so re-ranking an overlapping list
+    (e.g. in ablations) only pays for papers that have not been rated yet.
+    """
+    import json
     head, tail = ranked[:cfg.llm_rerank_top], ranked[cfg.llm_rerank_top:]
-    for i in range(0, len(head), batch):
-        group = head[i:i + batch]
-        listing = "\n".join(f"[{j}] {p.title} — {p.abstract[:450]}" for j, p in enumerate(group))
+    cache_path = _ratings_cache(topic, llm)
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    todo = [p for p in head if p.paper_id not in cache]
+    for i in range(0, len(todo), batch):
+        group = todo[i:i + batch]
+        listing = "\n".join(f"[{j}] {p.title} — {p.abstract[:350]}" for j, p in enumerate(group))
         out = llm.chat_json([{"role": "user",
                               "content": RERANK_PROMPT.format(topic=topic, papers=listing)}],
-                            max_tokens=1500)
-        ratings = {int(r["id"]): float(r["score"]) for r in out.get("ratings", [])
-                   if isinstance(r, dict) and "id" in r and "score" in r}
+                            max_tokens=2000)
+        ratings = {}
+        for r in out.get("ratings", []):
+            try:
+                ratings[int(r["id"])] = max(0.0, min(3.0, float(r["score"])))
+            except (KeyError, TypeError, ValueError):
+                continue
         for j, p in enumerate(group):
-            p.score_parts["llm"] = ratings.get(j, 0.0) / 3.0
+            if j in ratings:
+                cache[p.paper_id] = ratings[j]
+        cache_path.write_text(json.dumps(cache))
     for p in head:
-        p.score = (1 - cfg.w_llm) * p.score + cfg.w_llm * p.score_parts.get("llm", 0.0)
+        p.score_parts["llm"] = cache.get(p.paper_id, 0.0) / 3.0
+        p.score = (1 - cfg.w_llm) * p.score + cfg.w_llm * p.score_parts["llm"]
     head.sort(key=lambda p: p.score, reverse=True)
     # Anything the LLM saw ranks above anything it did not.
     return head + tail

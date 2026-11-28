@@ -3,15 +3,15 @@
 Gold files live in gold/*.json:
   {"topic": "...", "relevant": [{"arxiv_id": "2106.09685", "title": "..."}, ...]}
 
-Systems compared (each adds one component):
-  A  arxiv_native          raw topic -> arXiv's own relevance ranking (top 100)
-  B  +pool+hybrid_rerank   raw topic, pool = relevance + title-only + earliest papers,
-                           reranked by dense + BM25 + recency
-  C  +query_expansion      LLM-generated generic queries (no named methods) enlarge the pool
-  D  +llm_rerank           C, then the LLM rates the top 40
-  E  +named_methods        expansion may also name specific methods/benchmarks (full default)
-  F  full, w_recency=0     E without the recency prior (sensitivity check)
-  G  full, w_influence=0   E without the influence prior (citations / in-pool mentions)
+Systems compared (each of A-E adds one component; F and G vary the final system E):
+  A  arxiv_native              raw topic -> arXiv's own relevance ranking (top 100)
+  B  +pool+hybrid_rerank       raw topic, pool = relevance + title-only + earliest papers,
+                               reranked by dense + BM25 + influence prior
+  C  +query_expansion          LLM-generated generic queries (no named methods) enlarge the pool
+  D  +llm_rerank               C, then the LLM rates the top 50
+  E  +named_methods (final)    expansion may also name specific methods/benchmarks
+  F  final + recency 0.1       E with a recency prior
+  G  final - influence prior   E without the citation / in-pool-mention prior
 """
 from __future__ import annotations
 
@@ -70,21 +70,21 @@ def evaluate_topic(gold_path: Path, llm: LLM, base: RetrievalConfig | None = Non
     # D: + LLM rerank of the top 40.
     record("D", "D +llm_rerank", llm_rerank(topic, list(rc), llm, base), pool_c)
 
-    # E: + named methods/benchmarks in the expansion (full default system).
+    # E: + named methods/benchmarks in the expansion  ==  the final default system.
     q_e = [topic] + expand_queries(topic, llm, base.n_expansions, base.n_named)
     pool_e = candidate_pool(q_e, base)
     re_ = llm_rerank(topic, hybrid_scores(topic, pool_e, base), llm, base)
-    record("E", "E +named_methods (full)", re_, pool_e)
+    record("E", "E +named_methods (final)", re_, pool_e)
 
-    # G: full system without the influence prior (isolates its contribution).
+    # F: final system + a recency prior (what "relevance and recency" ranking would do).
+    cfg_f = replace(base, w_recency=0.1)
+    rf = llm_rerank(topic, hybrid_scores(topic, list(pool_e), cfg_f), llm, cfg_f)
+    record("F", "F final + recency 0.1", rf, pool_e)
+
+    # G: final system without the influence prior (isolates its contribution).
     cfg_g = replace(base, w_influence=0.0)
     rg = llm_rerank(topic, hybrid_scores(topic, list(pool_e), cfg_g), llm, cfg_g)
-    record("G", "G full, w_influence=0", rg, pool_e)
-
-    # F: full system without the recency prior.
-    cfg_f = replace(base, w_recency=0.0)
-    rf = llm_rerank(topic, hybrid_scores(topic, list(pool_e), cfg_f), llm, cfg_f)
-    record("F", "F full, w_recency=0", rf, pool_e)
+    record("G", "G final - influence prior", rg, pool_e)
 
     return {"topic": topic, "gold_size": len(gold), "queries_generic": q_c, "queries_full": q_e,
             "results": results,

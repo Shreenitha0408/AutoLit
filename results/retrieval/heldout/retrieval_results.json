@@ -1,0 +1,144 @@
+[
+  {
+    "topic": "retrieval-augmented generation for knowledge-intensive language tasks",
+    "gold_size": 14,
+    "queries_generic": [
+      "retrieval-augmented generation for knowledge-intensive language tasks",
+      "\"retrieval-augmented generation\"",
+      "\"knowledge-intensive language tasks\"",
+      "\"retrieval-based generation\"",
+      "\"retrieval-augmented prompting\"",
+      "\"retrieval-augmented fine-tuning\"",
+      "\"retrieval-augmented inference\""
+    ],
+    "queries_full": [
+      "retrieval-augmented generation for knowledge-intensive language tasks",
+      "\"retrieval-augmented generation\"",
+      "\"knowledge-intensive language tasks\"",
+      "\"retrieval-based generation\"",
+      "\"retrieval-augmented prompting\"",
+      "\"retrieval-augmented fine-tuning\"",
+      "\"retrieval-augmented inference\"",
+      "RAG",
+      "FiD",
+      "REALM",
+      "KILT"
+    ],
+    "results": {
+      "A arxiv_native": {
+        "pool_size": 100,
+        "pool_recall": 0.214,
+        "MAP@20": 0.027,
+        "P@10": 0.1,
+        "R@10": 0.071,
+        "nDCG@10": 0.095,
+        "P@20": 0.1,
+        "R@20": 0.143,
+        "nDCG@20": 0.12
+      },
+      "B +pool+hybrid_rerank": {
+        "pool_size": 109,
+        "pool_recall": 0.214,
+        "MAP@20": 0.057,
+        "P@10": 0.2,
+        "R@10": 0.143,
+        "nDCG@10": 0.18,
+        "P@20": 0.15,
+        "R@20": 0.214,
+        "nDCG@20": 0.186
+      },
+      "C +query_expansion": {
+        "pool_size": 366,
+        "pool_recall": 0.286,
+        "MAP@20": 0.046,
+        "P@10": 0.2,
+        "R@10": 0.143,
+        "nDCG@10": 0.18,
+        "P@20": 0.1,
+        "R@20": 0.143,
+        "nDCG@20": 0.146
+      },
+      "D +llm_rerank": {
+        "pool_size": 366,
+        "pool_recall": 0.286,
+        "MAP@20": 0.06,
+        "P@10": 0.2,
+        "R@10": 0.143,
+        "nDCG@10": 0.205,
+        "P@20": 0.1,
+        "R@20": 0.143,
+        "nDCG@20": 0.166
+      },
+      "E +named_methods (final)": {
+        "pool_size": 777,
+        "pool_recall": 0.429,
+        "MAP@20": 0.179,
+        "P@10": 0.3,
+        "R@10": 0.214,
+        "nDCG@10": 0.437,
+        "P@20": 0.15,
+        "R@20": 0.214,
+        "nDCG@20": 0.354
+      },
+      "F final + recency 0.1": {
+        "pool_size": 777,
+        "pool_recall": 0.429,
+        "MAP@20": 0.017,
+        "P@10": 0.1,
+        "R@10": 0.071,
+        "nDCG@10": 0.066,
+        "P@20": 0.1,
+        "R@20": 0.143,
+        "nDCG@20": 0.098
+      },
+      "G final - influence prior": {
+        "pool_size": 777,
+        "pool_recall": 0.429,
+        "MAP@20": 0.111,
+        "P@10": 0.2,
+        "R@10": 0.143,
+        "nDCG@10": 0.305,
+        "P@20": 0.15,
+        "R@20": 0.214,
+        "nDCG@20": 0.288
+      }
+    },
+    "full_top20_hits": [
+      "arxiv:2002.08909",
+      "arxiv:2005.11401",
+      "arxiv:2305.06983"
+    ],
+    "gold_not_in_full_pool": [
+      "arxiv:1911.00172",
+      "arxiv:2004.04906",
+      "arxiv:2007.01282",
+      "arxiv:2112.04426",
+      "arxiv:2212.10496",
+      "arxiv:2301.12652",
+      "arxiv:2302.00083",
+      "arxiv:2310.11511"
+    ],
+    "full_top20": [
+      "arxiv:2002.08909",
+      "arxiv:2305.06983",
+      "arxiv:2405.19893",
+      "arxiv:2204.03985",
+      "arxiv:2411.00437",
+      "arxiv:2005.11401",
+      "arxiv:2402.01176",
+      "arxiv:2310.05149",
+      "arxiv:2502.20245",
+      "arxiv:2410.12837",
+      "arxiv:2507.05346",
+      "arxiv:2207.03030",
+      "arxiv:2506.02279",
+      "arxiv:2405.13002",
+      "arxiv:2410.05779",
+      "arxiv:2502.10996",
+      "arxiv:2202.01110",
+      "arxiv:2504.03616",
+      "arxiv:2602.18734",
+      "arxiv:2305.18144"
+    ]
+  }
+]

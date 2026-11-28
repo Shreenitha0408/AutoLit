@@ -10,12 +10,26 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from .retrieval import RetrievalConfig
 
 
+def load_dotenv(path: Path = Path(".env")) -> None:
+    """Minimal .env reader (KEY=VALUE lines); real environment variables take precedence."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            if v.strip():
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 def main(argv=None):
+    load_dotenv()
     ap = argparse.ArgumentParser(prog="autolit", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -28,7 +42,8 @@ def main(argv=None):
     r.add_argument("--chronological", action="store_true", help="organise by time, not theme")
     r.add_argument("--no-judge", action="store_true", help="skip second-model verification")
     r.add_argument("--semantic-scholar", action="store_true", help="also search Semantic Scholar")
-    r.add_argument("--recency", type=float, default=0.1, help="weight of the recency prior")
+    r.add_argument("--recency", type=float, default=0.0,
+                   help="weight of a recency prior, e.g. 0.1 for a 'recent advances' review")
 
     s = sub.add_parser("search", help="retrieval only")
     s.add_argument("topic")
@@ -63,7 +78,7 @@ def main(argv=None):
         from .retrieval import retrieve
         cfg = RetrievalConfig(top_k=a.k, expand_queries=not a.no_llm, llm_rerank=not a.no_llm,
                               sources=("arxiv", "semantic_scholar") if a.semantic_scholar else ("arxiv",))
-        ranked, _ = retrieve(a.topic, None if a.no_llm else LLM(), cfg)
+        ranked, _ = retrieve(a.topic, None if a.no_llm else LLM.retrieval(), cfg)
         for i, p in enumerate(ranked[:a.k], 1):
             parts = " ".join(f"{k}={v:.2f}" for k, v in p.score_parts.items() if isinstance(v, float))
             print(f"{i:2d}. ({p.year}) {p.title}\n    {p.url}  score={p.score:.3f}  {parts}")
@@ -71,7 +86,7 @@ def main(argv=None):
     elif a.cmd == "eval-retrieval":
         from .evaluation.retrieval_eval import evaluate_topic, format_table
         from .llm import LLM
-        llm = LLM()
+        llm = LLM.retrieval()
         a.out.mkdir(parents=True, exist_ok=True)
         results = []
         for g in a.gold:
@@ -79,7 +94,8 @@ def main(argv=None):
             results.append(evaluate_topic(g, llm))
         (a.out / "retrieval_results.json").write_text(json.dumps(results, indent=2))
         table = format_table(results)
-        (a.out / "retrieval_results.md").write_text(table)
+        (a.out / "retrieval_results.md").write_text(
+            f"Retrieval model: `{llm.model}` · LLM calls: {llm.calls} · tokens: {llm.tokens}\n\n" + table)
         print(table)
 
     elif a.cmd == "rater":

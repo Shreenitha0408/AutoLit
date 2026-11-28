@@ -1,0 +1,18 @@
+{
+  "claims_generated": 100,
+  "claims_failing_grounding": 0,
+  "grounding_pass_rate": 1.0,
+  "judge": {
+    "n": 100,
+    "labels": {
+      "SUPPORTED": 95,
+      "PARTIAL": 4,
+      "UNSUPPORTED": 1
+    },
+    "supported_rate": 0.95,
+    "supported_95ci": [
+      0.888,
+      0.978
+    ]
+  }
+}

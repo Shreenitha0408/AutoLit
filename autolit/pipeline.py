@@ -13,7 +13,7 @@ from .models import PaperSummary
 from .render import to_bibtex, to_markdown
 from .retrieval import RetrievalConfig, retrieve
 from .summarize import source_for, summarize_paper
-from .verify import judge_claim, verify_review
+from .verify import judge_paper_claims, verify_review
 
 
 def slugify(text: str) -> str:
@@ -26,11 +26,11 @@ def run(topic: str, out_dir: Path | None = None, n_papers: int = 12,
     t0 = time.time()
     out_dir = out_dir or Path("runs") / slugify(topic)
     out_dir.mkdir(parents=True, exist_ok=True)
-    gen, jdg = LLM(), (LLM.judge() if judge else None)
+    gen, jdg, ret = LLM(), (LLM.judge() if judge else None), LLM.retrieval()
     cfg = cfg or RetrievalConfig()
 
     print(f"[1/5] Retrieving papers for: {topic}")
-    ranked, info = retrieve(topic, gen, cfg)
+    ranked, info = retrieve(topic, ret, cfg)
     papers = ranked[:n_papers]
     (out_dir / "papers.json").write_text(json.dumps(
         {"topic": topic, "info": info, "papers": [p.to_dict() for p in ranked[:cfg.top_k]]}, indent=2))
@@ -49,9 +49,7 @@ def run(topic: str, out_dir: Path | None = None, n_papers: int = 12,
     if jdg:
         print("[3/5] Judging each grounded claim against the paper text")
         for s in summaries:
-            src = source_for(s, pdf_dir)
-            for c in s.grounded_claims():
-                judge_claim(c, src, jdg)
+            judge_paper_claims(s.grounded_claims(), source_for(s, pdf_dir), s.paper.title, jdg)
     (out_dir / "summaries.json").write_text(json.dumps([s.to_dict() for s in summaries], indent=2))
 
     print(f"[4/5] Composing review (organised by {organization})")
@@ -75,9 +73,12 @@ def run(topic: str, out_dir: Path | None = None, n_papers: int = 12,
         "review_sentences": len(review.sentences()),
         "sentences_dropped_by_validator": len(review.dropped),
         "sentence_judge_labels": dict(Counter(c["label"] for c in checks)),
-        "llm_calls": gen.calls + (jdg.calls if jdg else 0),
+        "llm_calls": gen.calls + ret.calls + (jdg.calls if jdg else 0),
+        "llm_tokens": {"retrieval": ret.tokens, "generator": gen.tokens,
+                       "judge": jdg.tokens if jdg else 0},
         "seconds": round(time.time() - t0, 1),
-        "models": {"generator": gen.model, "judge": jdg.model if jdg else None},
+        "models": {"retrieval": ret.model, "generator": gen.model,
+                   "judge": jdg.model if jdg else None},
     }
     (out_dir / "checks.json").write_text(json.dumps(
         {"sentences": checks, "dropped": review.dropped}, indent=2))

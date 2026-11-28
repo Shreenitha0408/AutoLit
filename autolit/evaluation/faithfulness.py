@@ -18,12 +18,9 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from rapidfuzz import fuzz
-
-from ..grounding import normalize
 from ..models import PaperSummary
 from ..summarize import source_for
-from ..verify import evidence_window
+from ..verify import locate_evidence
 from .metrics import cohen_kappa, wilson_ci
 
 PDF_DIR = Path(".cache/pdfs")
@@ -54,14 +51,7 @@ def build_rater(run_dir: Path, n: int = 40, seed: int = 0) -> Path:
     items = []
     for s, c in sample_claims(load_summaries(run_dir), n, seed):
         src = source_for(s, PDF_DIR)
-        excerpt = evidence_window(c.evidence, src, radius=900)
-        ev = normalize(c.evidence)
-        start = excerpt.find(ev)
-        if start == -1:
-            al = fuzz.partial_ratio_alignment(ev, excerpt)
-            start, end = (al.dest_start, al.dest_end) if al else (0, 0)
-        else:
-            end = start + len(ev)
+        excerpt, (start, end) = locate_evidence(c.evidence, src, radius=900)
         items.append({"claim_id": c.claim_id, "field": c.field, "claim": c.text,
                       "title": s.paper.title, "url": s.paper.url,
                       "excerpt": excerpt, "hl": [start, end]})
@@ -149,7 +139,7 @@ function prog(){document.getElementById("prog").textContent=Object.values(L).fil
 const list=document.getElementById("list");
 ITEMS.forEach((it,i)=>{const d=document.createElement("div");d.className="card";
  d.innerHTML=`<div class="muted">#${i+1} · ${it.field} · <a href="${it.url}" target="_blank" rel="noopener">${esc(it.title)}</a></div>
- <div class="claim">${esc(it.claim)}</div><div class="muted">Paper excerpt (normalised text; the passage the summariser quoted is highlighted):</div>
+ <div class="claim">${esc(it.claim)}</div><div class="muted">Paper excerpt (PDF text; the passage the summariser quoted is highlighted):</div>
  <div class="excerpt">${hl(it.excerpt,it.hl)}</div>
  <div class="btns">${["SUPPORTED","PARTIAL","UNSUPPORTED"].map(l=>`<button data-l="${l}">${l}</button>`).join("")}</div>
  <textarea rows="2" placeholder="Optional note"></textarea>`;

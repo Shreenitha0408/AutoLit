@@ -1,0 +1,32 @@
+{
+  "topic": "efficient fine-tuning methods for large language models",
+  "n_papers": 12,
+  "pool_size": 1360,
+  "fulltext_papers": 12,
+  "claims_total": 100,
+  "claims_grounded": 100,
+  "grounding_rate": 1.0,
+  "claim_judge_labels": {
+    "SUPPORTED": 95,
+    "PARTIAL": 4,
+    "UNSUPPORTED": 1
+  },
+  "review_sentences": 57,
+  "sentences_dropped_by_validator": 6,
+  "sentence_judge_labels": {
+    "SUPPORTED": 53,
+    "PARTIAL": 4
+  },
+  "llm_calls": 57,
+  "llm_tokens": {
+    "retrieval": 0,
+    "generator": 57707,
+    "judge": 77752
+  },
+  "seconds": 1275.7,
+  "models": {
+    "retrieval": "openai/gpt-oss-20b",
+    "generator": "qwen/qwen3.8-27b",
+    "judge": "openai/gpt-oss-20b"
+  }
+}

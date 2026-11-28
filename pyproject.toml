@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autolit"
+version = "0.1.0"
+description = "Grounded, citation-checked literature reviews with LLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "requests>=2.31",
+  "feedparser>=6.0",
+  "pypdf>=4.0",
+  "rank-bm25>=0.2.2",
+  "rapidfuzz>=3.0",
+  "numpy>=1.26",
+  "sentence-transformers>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+autolit = "autolit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["autolit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

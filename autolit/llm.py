@@ -10,18 +10,24 @@ import hashlib
 import json
 import os
 import re
+import sys
 import time
 from pathlib import Path
 
 import requests
 
 DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
-DEFAULT_GEN_MODEL = "openai/gpt-oss-120b"
-DEFAULT_JUDGE_MODEL = "qwen/qwen3.8-27b"
+DEFAULT_GEN_MODEL = "openai/gpt-oss-120b"       # summarising + writing
+DEFAULT_JUDGE_MODEL = "qwen/qwen3.8-27b"         # verification (different family on purpose)
+DEFAULT_RETRIEVAL_MODEL = "openai/gpt-oss-20b"   # query expansion + relevance rating (cheap tasks)
 
 
 class LLMError(RuntimeError):
     pass
+
+
+class DailyLimitError(LLMError):
+    """The provider's daily token quota is used up; waiting minutes will not help."""
 
 
 class LLM:
@@ -39,10 +45,15 @@ class LLM:
         self.max_retries = max_retries
         self.calls = 0
         self.cache_hits = 0
+        self.tokens = 0
 
     @classmethod
     def judge(cls, **kw) -> "LLM":
         return cls(model=os.environ.get("AUTOLIT_JUDGE_MODEL", DEFAULT_JUDGE_MODEL), **kw)
+
+    @classmethod
+    def retrieval(cls, **kw) -> "LLM":
+        return cls(model=os.environ.get("AUTOLIT_RETRIEVAL_MODEL", DEFAULT_RETRIEVAL_MODEL), **kw)
 
     def _key(self, payload: dict) -> Path:
         h = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:32]
@@ -69,15 +80,22 @@ class LLM:
                 time.sleep(delay); delay = min(delay * 2, 60); continue
             if r.status_code == 429 or r.status_code >= 500:
                 wait = _retry_after(r) or delay
-                time.sleep(wait); delay = min(delay * 2, 60); continue
+                if "per day" in r.text and wait > 180:
+                    raise DailyLimitError(f"{self.model}: daily token quota exhausted "
+                                          f"(retry in ~{wait / 60:.0f} min). {r.text[:200]}")
+                print(f"  [llm] {self.model}: HTTP {r.status_code}, waiting {wait:.0f}s",
+                      file=sys.stderr)
+                time.sleep(min(wait, 300)); delay = min(delay * 2, 60); continue
             if r.status_code == 400 and json_mode and "json_validate_failed" in r.text:
                 # Model produced invalid JSON; retry once more at a slightly higher temperature.
                 payload["temperature"] = min(0.3, payload["temperature"] + 0.1)
                 continue
             if r.status_code != 200:
                 raise LLMError(f"{r.status_code}: {r.text[:500]}")
-            content = r.json()["choices"][0]["message"]["content"] or ""
+            body = r.json()
+            content = body["choices"][0]["message"]["content"] or ""
             self.calls += 1
+            self.tokens += int((body.get("usage") or {}).get("total_tokens", 0))
             path.write_text(json.dumps({"content": content, "model": self.model}))
             return content
         raise LLMError(f"gave up after {self.max_retries} retries")
@@ -94,11 +112,20 @@ def _retry_after(r: requests.Response) -> float | None:
             return float(v) + 0.5
         except ValueError:
             pass
-    m = re.search(r"try again in ([\d.]+)(ms|s)", r.text)
+    m = re.search(r"try again in ((?:\d+h)?(?:\d+m)?[\d.]*)(ms|s)", r.text)
     if m:
-        t = float(m.group(1))
-        return (t / 1000 if m.group(2) == "ms" else t) + 0.5
+        return _duration(m.group(1) + m.group(2)) + 0.5
     return None
+
+
+def _duration(text: str) -> float:
+    """'40.1s' -> 40.1, '12m3.5s' -> 723.5, '1h2m' -> 3720, '577ms' -> 0.577"""
+    if text.endswith("ms") and not re.search(r"[hm]\d", text):
+        return float(text[:-2] or 0) / 1000
+    total = 0.0
+    for val, unit in re.findall(r"([\d.]+)([hms])", text):
+        total += float(val) * {"h": 3600, "m": 60, "s": 1}[unit]
+    return total
 
 
 def parse_json(text: str) -> dict:

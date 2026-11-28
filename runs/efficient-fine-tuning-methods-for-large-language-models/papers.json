@@ -1,0 +1,530 @@
+{
+  "topic": "efficient fine-tuning methods for large language models",
+  "info": {
+    "queries": [
+      "efficient fine-tuning methods for large language models",
+      "\"parameter efficient fine-tuning\"",
+      "\"adapter modules\"",
+      "\"prompt tuning\"",
+      "\"low-rank adaptation\"",
+      "\"few-shot fine-tuning\"",
+      "\"weight pruning\"",
+      "LoRA",
+      "\"Prefix Tuning\"",
+      "QLoRA",
+      "SuperGLUE"
+    ],
+    "pool_size": 1360
+  },
+  "papers": [
+    {
+      "paper_id": "arxiv:2106.09685",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+      "authors": [
+        "Edward J. Hu",
+        "Yelong Shen",
+        "Phillip Wallis",
+        "Zeyuan Allen-Zhu",
+        "Yuanzhi Li",
+        "Shean Wang",
+        "Lu Wang",
+        "Weizhu Chen"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2106.09685",
+      "pdf_url": "https://arxiv.org/pdf/2106.09685v2",
+      "arxiv_id": "2106.09685",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8826413055666549,
+      "score_parts": {
+        "dense": 0.8475995659828186,
+        "bm25": 0.6739108765207363,
+        "recency": 0.42044820762685725,
+        "influence": 1.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2101.00190",
+      "title": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+      "abstract": "Fine-tuning is the de facto way to leverage large pretrained language models to perform downstream tasks. However, it modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen, but optimizes a small continuous task-specific vector (called the prefix). Prefix-tuning draws inspiration from prompting, allowing subsequent tokens to attend to this prefix as if it were \"virtual tokens\". We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We find that by learning only 0.1\\% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics unseen during training.",
+      "authors": [
+        "Xiang Lisa Li",
+        "Percy Liang"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2101.00190",
+      "pdf_url": "https://arxiv.org/pdf/2101.00190v1",
+      "arxiv_id": "2101.00190",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8319115964399877,
+      "score_parts": {
+        "dense": 0.8736487627029419,
+        "bm25": 0.6877189260007398,
+        "recency": 0.42044820762685725,
+        "influence": 0.47802407717621825,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2303.10512",
+      "title": "AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+      "abstract": "Fine-tuning large pre-trained language models on downstream tasks has become an important paradigm in NLP. However, common practice fine-tunes all of the parameters in a pre-trained model, which becomes prohibitive when a large number of downstream tasks are present. Therefore, many fine-tuning methods are proposed to learn incremental updates of pre-trained weights in a parameter efficient way, e.g., low-rank increments. These methods often evenly distribute the budget of incremental updates across all pre-trained weight matrices, and overlook the varying importance of different weight parameters. As a consequence, the fine-tuning performance is suboptimal. To bridge this gap, we propose AdaLoRA, which adaptively allocates the parameter budget among weight matrices according to their importance score. In particular, AdaLoRA parameterizes the incremental updates in the form of singular value decomposition. Such a novel approach allows us to effectively prune the singular values of unimportant updates, which is essentially to reduce their parameter budget but circumvent intensive exact SVD computations. We conduct extensive experiments with several pre-trained models on natural language processing, question answering, and natural language generation to validate the effectiveness of AdaLoRA. Results demonstrate that AdaLoRA manifests notable improvement over baselines, especially in the low budget settings. Our code is publicly available at https://github.com/QingruZhang/AdaLoRA .",
+      "authors": [
+        "Qingru Zhang",
+        "Minshuo Chen",
+        "Alexander Bukharin",
+        "Nikos Karampatziakis",
+        "Pengcheng He",
+        "Yu Cheng",
+        "Weizhu Chen",
+        "Tuo Zhao"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2303.10512",
+      "pdf_url": "https://arxiv.org/pdf/2303.10512v2",
+      "arxiv_id": "2303.10512",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8273727259930896,
+      "score_parts": {
+        "dense": 0.8706427812576294,
+        "bm25": 0.81646108318431,
+        "recency": 0.5946035575013605,
+        "influence": 0.3508465488801795,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2411.09539",
+      "title": "Fine-tuning Large Language Models with Limited Data: A Survey and Practical Guide",
+      "abstract": "Fine-tuning large language models (LLMs) with limited data poses a practical challenge in low-resource languages, specialized domains, and constrained deployment settings. While pre-trained LLMs provide strong foundations, effective adaptation under data scarcity requires focused and efficient fine-tuning techniques. This paper presents a structured and practical survey of recent methods for fine-tuning LLMs in data-scarce scenarios. We systematically review parameter-efficient fine-tuning techniques that lower training and deployment costs, domain and cross-lingual adaptation methods for both encoder and decoder models, and model specialization strategies. We further examine preference alignment approaches that guide model behavior using limited human or synthetic feedback, emphasizing sample and compute efficiency. Throughout, we highlight empirical trade-offs, selection criteria, and best practices for choosing suitable techniques based on task constraints, including model scaling, data scaling, and the mitigation of catastrophic forgetting. The aim is to equip researchers and practitioners with actionable insights for effectively fine-tuning LLMs when data and resources are limited.",
+      "authors": [
+        "Marton Szep",
+        "Daniel Rueckert",
+        "R\u00fcdiger von Eisenhart-Rothe",
+        "Florian Hinterwimmer"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2411.09539",
+      "pdf_url": "https://arxiv.org/pdf/2411.09539v2",
+      "arxiv_id": "2411.09539",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8096358262103823,
+      "score_parts": {
+        "dense": 0.9084800481796265,
+        "bm25": 0.8868389652192864,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2106.10199",
+      "title": "BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models",
+      "abstract": "We introduce BitFit, a sparse-finetuning method where only the bias-terms of the model (or a subset of them) are being modified. We show that with small-to-medium training data, applying BitFit on pre-trained BERT models is competitive with (and sometimes better than) fine-tuning the entire model. For larger data, the method is competitive with other sparse fine-tuning methods. Besides their practical utility, these findings are relevant for the question of understanding the commonly-used process of finetuning: they support the hypothesis that finetuning is mainly about exposing knowledge induced by language-modeling training, rather than learning new task-specific linguistic knowledge.",
+      "authors": [
+        "Elad Ben-Zaken",
+        "Shauli Ravfogel",
+        "Yoav Goldberg"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2106.10199",
+      "pdf_url": "https://arxiv.org/pdf/2106.10199v5",
+      "arxiv_id": "2106.10199",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8086686450265653,
+      "score_parts": {
+        "dense": 0.8512632846832275,
+        "bm25": 0.727150135255364,
+        "recency": 0.42044820762685725,
+        "influence": 0.3508465488801795,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2407.13906",
+      "title": "Crafting Efficient Fine-Tuning Strategies for Large Language Models",
+      "abstract": "This paper addresses the challenges of efficiently fine-tuning large language models (LLMs) by exploring data efficiency and hyperparameter optimization. We investigate the minimum data required for effective fine-tuning and propose a novel hyperparameter optimization method that leverages early-stage model performance. Our experiments demonstrate that fine-tuning with as few as 200 samples can improve model accuracy from 70\\% to 88\\% in a product attribute extraction task. We identify a saturation point of approximately 6,500 samples, beyond which additional data yields diminishing returns. Our proposed bayesian hyperparameter optimization method, which evaluates models at 20\\% of total training time, correlates strongly with final model performance, with 4 out of 5 top early-stage models remaining in the top 5 at completion. This approach led to a 2\\% improvement in accuracy over baseline models when evaluated on an independent test set. These findings offer actionable insights for practitioners, potentially reducing computational load and dependency on extensive datasets while enhancing overall performance of fine-tuned LLMs.",
+      "authors": [
+        "Michael Oliver",
+        "Guan Wang"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.13906",
+      "pdf_url": "https://arxiv.org/pdf/2407.13906v1",
+      "arxiv_id": "2407.13906",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8075118676566995,
+      "score_parts": {
+        "dense": 0.9146560430526733,
+        "bm25": 0.8344543136595851,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2401.16405",
+      "title": "Scaling Sparse Fine-Tuning to Large Language Models",
+      "abstract": "Large Language Models (LLMs) are difficult to fully fine-tune (e.g., with instructions or human feedback) due to their sheer number of parameters. A family of parameter-efficient sparse fine-tuning methods have proven promising in terms of performance but their memory requirements increase proportionally to the size of the LLMs. In this work, we scale sparse fine-tuning to state-of-the-art LLMs like LLaMA 2 7B and 13B. We propose SpIEL, a novel sparse fine-tuning method which, for a desired density level, maintains an array of parameter indices and the deltas of these parameters relative to their pretrained values. It iterates over: (a) updating the active deltas, (b) pruning indices (based on the change of magnitude of their deltas) and (c) regrowth of indices. For regrowth, we explore two criteria based on either the accumulated gradients of a few candidate parameters or their approximate momenta estimated using the efficient SM3 optimizer. We experiment with instruction-tuning of LLMs on standard dataset mixtures, finding that SpIEL is often superior to popular parameter-efficient fine-tuning methods like LoRA (low-rank adaptation) in terms of performance and comparable in terms of run time. We additionally show that SpIEL is compatible with both quantization and efficient optimizers, to facilitate scaling to ever-larger model sizes. We release the code for SpIEL at https://github.com/AlanAnsell/peft and for the instruction-tuning experiments at https://github.com/ducdauge/sft-llm.",
+      "authors": [
+        "Alan Ansell",
+        "Ivan Vuli\u0107",
+        "Hannah Sterz",
+        "Anna Korhonen",
+        "Edoardo M. Ponti"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2401.16405",
+      "pdf_url": "https://arxiv.org/pdf/2401.16405v2",
+      "arxiv_id": "2401.16405",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.805536813499115,
+      "score_parts": {
+        "dense": 0.90424644947052,
+        "bm25": 0.8671987748303228,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2004.14129",
+      "title": "How fine can fine-tuning be? Learning efficient language models",
+      "abstract": "State-of-the-art performance on language understanding tasks is now achieved with increasingly large networks; the current record holder has billions of parameters. Given a language model pre-trained on massive unlabeled text corpora, only very light supervised fine-tuning is needed to learn a task: the number of fine-tuning steps is typically five orders of magnitude lower than the total parameter count. Does this mean that fine-tuning only introduces small differences from the pre-trained model in the parameter space? If so, can one avoid storing and computing an entire model for each task? In this work, we address these questions by using Bidirectional Encoder Representations from Transformers (BERT) as an example. As expected, we find that the fine-tuned models are close in parameter space to the pre-trained one, with the closeness varying from layer to layer. We show that it suffices to fine-tune only the most critical layers. Further, we find that there are surprisingly many good solutions in the set of sparsified versions of the pre-trained model. As a result, fine-tuning of huge language models can be achieved by simply setting a certain number of entries in certain layers of the pre-trained parameters to zero, saving both task-specific parameter storage and computational cost.",
+      "authors": [
+        "Evani Radiya-Dixit",
+        "Xin Wang"
+      ],
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2004.14129",
+      "pdf_url": "https://arxiv.org/pdf/2004.14129v1",
+      "arxiv_id": "2004.14129",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8043824675203544,
+      "score_parts": {
+        "dense": 0.9165072441101074,
+        "bm25": 0.7938247348081885,
+        "recency": 0.3535533905932738,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2604.13368",
+      "title": "TLoRA+: A Low-Rank Parameter-Efficient Fine-Tuning Method for Large Language Models",
+      "abstract": "Fine-tuning large language models (LLMs) aims to adapt pre-trained models to specific tasks using relatively small and domain-specific datasets. Among Parameter-Efficient Fine-Tuning (PEFT) methods, Low-Rank Adaptation (LoRA) stands out by matching the performance of full fine-tuning while avoiding additional inference latency. In this paper, we propose a novel PEFT method that incorporates the TLoRA+ optimizer into the weight matrices of pre-trained models. The proposed approach not only preserves the efficiency of low-rank adaptation but also further enhances performance without significantly increasing computational cost. We conduct experiments on the GLUE benchmark across diverse model architectures. Numerical experiments consistently demonstrate the effectiveness and robustness of our proposed method.",
+      "authors": [
+        "Yarui Cao",
+        "Kai Liu"
+      ],
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2604.13368",
+      "pdf_url": "https://arxiv.org/pdf/2604.13368v1",
+      "arxiv_id": "2604.13368",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8040586643465135,
+      "score_parts": {
+        "dense": 0.890631914138794,
+        "bm25": 0.921074532516572,
+        "recency": 1.0,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2106.04647",
+      "title": "Compacter: Efficient Low-Rank Hypercomplex Adapter Layers",
+      "abstract": "Adapting large-scale pretrained language models to downstream tasks via fine-tuning is the standard method for achieving state-of-the-art performance on NLP benchmarks. However, fine-tuning all weights of models with millions or billions of parameters is sample-inefficient, unstable in low-resource settings, and wasteful as it requires storing a separate copy of the model for each task. Recent work has developed parameter-efficient fine-tuning methods, but these approaches either still require a relatively large number of parameters or underperform standard fine-tuning. In this work, we propose Compacter, a method for fine-tuning large-scale language models with a better trade-off between task performance and the number of trainable parameters than prior work. Compacter accomplishes this by building on top of ideas from adapters, low-rank optimization, and parameterized hypercomplex multiplication layers. Specifically, Compacter inserts task-specific weight matrices into a pretrained model's weights, which are computed efficiently as a sum of Kronecker products between shared \"slow\" weights and \"fast\" rank-one matrices defined per Compacter layer. By only training 0.047% of a pretrained model's parameters, Compacter performs on par with standard fine-tuning on GLUE and outperforms standard fine-tuning on SuperGLUE and low-resource settings. Our code is publicly available at~\\url{https://github.com/rabeehk/compacter}.",
+      "authors": [
+        "Rabeeh Karimi Mahabadi",
+        "James Henderson",
+        "Sebastian Ruder"
+      ],
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2106.04647",
+      "pdf_url": "https://arxiv.org/pdf/2106.04647v2",
+      "arxiv_id": "2106.04647",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.802952798600375,
+      "score_parts": {
+        "dense": 0.8701369762420654,
+        "bm25": 0.867184714097142,
+        "recency": 0.42044820762685725,
+        "influence": 0.11694884962672651,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2305.14314",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "abstract": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) double quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) paged optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training.",
+      "authors": [
+        "Tim Dettmers",
+        "Artidoro Pagnoni",
+        "Ari Holtzman",
+        "Luke Zettlemoyer"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2305.14314",
+      "pdf_url": "https://arxiv.org/pdf/2305.14314v1",
+      "arxiv_id": "2305.14314",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.8013441449490899,
+      "score_parts": {
+        "dense": 0.8048186302185059,
+        "bm25": 0.32966615746327893,
+        "recency": 0.5946035575013605,
+        "influence": 0.7976120839028574,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2505.14826",
+      "title": "FisherSFT: Data-Efficient Supervised Fine-Tuning of Language Models Using Information Gain",
+      "abstract": "Supervised fine-tuning (SFT) is a standard approach to adapting large language models (LLMs) to new domains. In this work, we improve the statistical efficiency of SFT by selecting an informative subset of training examples. Specifically, for a fixed budget of training examples, which determines the computational cost of fine-tuning, we determine the most informative ones. The key idea in our method is to select examples that maximize information gain, measured by the Hessian of the log-likelihood of the LLM. We approximate it efficiently by linearizing the LLM at the last layer using multinomial logistic regression models. Our approach is computationally efficient, analyzable, and performs well empirically. We demonstrate this on several problems, and back our claims with both quantitative results and an LLM evaluation.",
+      "authors": [
+        "Rohan Deb",
+        "Kiran Thekumparampil",
+        "Kousha Kalantari",
+        "Gaurush Hiranandani",
+        "Shoham Sabach",
+        "Branislav Kveton"
+      ],
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.14826",
+      "pdf_url": "https://arxiv.org/pdf/2505.14826v1",
+      "arxiv_id": "2505.14826",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.800297834505407,
+      "score_parts": {
+        "dense": 0.8975935578346252,
+        "bm25": 0.8483590983328021,
+        "recency": 0.8408964152537145,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2405.17357",
+      "title": "DoRA: Enhancing Parameter-Efficient Fine-Tuning with Dynamic Rank Distribution",
+      "abstract": "Fine-tuning large-scale pre-trained models is inherently a resource-intensive task. While it can enhance the capabilities of the model, it also incurs substantial computational costs, posing challenges to the practical application of downstream tasks. Existing parameter-efficient fine-tuning (PEFT) methods such as Low-Rank Adaptation (LoRA) rely on a bypass framework that ignores the differential parameter budget requirements across weight matrices, which may lead to suboptimal fine-tuning outcomes. To address this issue, we introduce the Dynamic Low-Rank Adaptation (DoRA) method. DoRA decomposes high-rank LoRA layers into structured single-rank components, allowing for dynamic pruning of parameter budget based on their importance to specific tasks during training, which makes the most of the limited parameter budget. Experimental results demonstrate that DoRA can achieve competitive performance compared with LoRA and full model fine-tuning, and outperform various strong baselines with the same storage parameter budget. Our code is available at https://github.com/MIkumikumi0116/DoRA",
+      "authors": [
+        "Yulong Mao",
+        "Kaiyu Huang",
+        "Changhao Guan",
+        "Ganglin Bao",
+        "Fengran Mo",
+        "Jinan Xu"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2405.17357",
+      "pdf_url": "https://arxiv.org/pdf/2405.17357v3",
+      "arxiv_id": "2405.17357",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.7994783801735776,
+      "score_parts": {
+        "dense": 0.8116790056228638,
+        "bm25": 0.6524393466144509,
+        "recency": 0.7071067811865476,
+        "influence": 0.4967902359949481,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2401.04051",
+      "title": "Empirical Analysis of Efficient Fine-Tuning Methods for Large Pre-Trained Language Models",
+      "abstract": "Fine-tuning large pre-trained language models for downstream tasks remains a critical challenge in natural language processing. This paper presents an empirical analysis comparing two efficient fine-tuning methods - BitFit and adapter modules - to standard full model fine-tuning. Experiments conducted on GLUE benchmark datasets (MRPC, COLA, STS-B) reveal several key insights. The BitFit approach, which trains only bias terms and task heads, matches full fine-tuning performance across varying amounts of training data and time constraints. It demonstrates remarkable stability even with only 30\\% of data, outperforming full fine-tuning at intermediate data levels. Adapter modules exhibit high variability, with inconsistent gains over default models. The findings indicate BitFit offers an attractive balance between performance and parameter efficiency. Our work provides valuable perspectives on model tuning, emphasizing robustness and highlighting BitFit as a promising alternative for resource-constrained or streaming task settings. The analysis offers actionable guidelines for efficient adaptation of large pre-trained models, while illustrating open challenges in stabilizing techniques like adapter modules.",
+      "authors": [
+        "Nigel Doering",
+        "Cyril Gorlla",
+        "Trevor Tuttle",
+        "Adhvaith Vijay"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2401.04051",
+      "pdf_url": "https://arxiv.org/pdf/2401.04051v1",
+      "arxiv_id": "2401.04051",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.7987708863018979,
+      "score_parts": {
+        "dense": 0.875027596950531,
+        "bm25": 0.94688859224223,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2309.12307",
+      "title": "LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models",
+      "abstract": "We present LongLoRA, an efficient fine-tuning approach that extends the context sizes of pre-trained large language models (LLMs), with limited computation cost. Typically, training LLMs with long context sizes is computationally expensive, requiring extensive training hours and GPU resources. For example, training on the context length of 8192 needs 16x computational costs in self-attention layers as that of 2048. In this paper, we speed up the context extension of LLMs in two aspects. On the one hand, although dense global attention is needed during inference, fine-tuning the model can be effectively and efficiently done by sparse local attention. The proposed shifted sparse attention effectively enables context extension, leading to non-trivial computation saving with similar performance to fine-tuning with vanilla attention. Particularly, it can be implemented with only two lines of code in training, while being optional in inference. On the other hand, we revisit the parameter-efficient fine-tuning regime for context expansion. Notably, we find that LoRA for context extension works well under the premise of trainable embedding and normalization. LongLoRA combines this improved LoRA with S^2-Attn. LongLoRA demonstrates strong empirical results on various tasks on Llama2 models from 7B/13B to 70B. LongLoRA extends Llama2 7B from 4k context to 100k, or Llama2 70B to 32k on a single 8x A100 machine. LongLoRA extends models' context while retaining their original architectures, and is compatible with most existing techniques, like Flash-Attention2. In addition, we further conduct supervised fine-tuning with LongLoRA and our long instruction-following LongAlpaca dataset.",
+      "authors": [
+        "Yukang Chen",
+        "Shengju Qian",
+        "Haotian Tang",
+        "Xin Lai",
+        "Zhijian Liu",
+        "Song Han",
+        "Jiaya Jia"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2309.12307",
+      "pdf_url": "https://arxiv.org/pdf/2309.12307v3",
+      "arxiv_id": "2309.12307",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.7959938454316882,
+      "score_parts": {
+        "dense": 0.8666324615478516,
+        "bm25": 0.8152682576094005,
+        "recency": 0.5946035575013605,
+        "influence": 0.11694884962672651,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:1911.03437",
+      "title": "SMART: Robust and Efficient Fine-Tuning for Pre-trained Natural Language Models through Principled Regularized Optimization",
+      "abstract": "Transfer learning has fundamentally changed the landscape of natural language processing (NLP) research. Many existing state-of-the-art models are first pre-trained on a large text corpus and then fine-tuned on downstream tasks. However, due to limited data resources from downstream tasks and the extremely large capacity of pre-trained models, aggressive fine-tuning often causes the adapted model to overfit the data of downstream tasks and forget the knowledge of the pre-trained model. To address the above issue in a more principled manner, we propose a new computational framework for robust and efficient fine-tuning for pre-trained language models. Specifically, our proposed framework contains two important ingredients: 1. Smoothness-inducing regularization, which effectively manages the capacity of the model; 2. Bregman proximal point optimization, which is a class of trust-region methods and can prevent knowledge forgetting. Our experiments demonstrate that our proposed method achieves the state-of-the-art performance on multiple NLP benchmarks.",
+      "authors": [
+        "Haoming Jiang",
+        "Pengcheng He",
+        "Weizhu Chen",
+        "Xiaodong Liu",
+        "Jianfeng Gao",
+        "Tuo Zhao"
+      ],
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1911.03437",
+      "pdf_url": "https://arxiv.org/pdf/1911.03437v5",
+      "arxiv_id": "1911.03437",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.793877833417728,
+      "score_parts": {
+        "dense": 0.8784117698669434,
+        "bm25": 0.8808919124968292,
+        "recency": 0.2973017787506803,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2411.04425",
+      "title": "DELIFT: Data Efficient Language model Instruction Fine Tuning",
+      "abstract": "Fine-tuning large language models (LLMs) is essential for enhancing their performance on specific tasks but is often resource-intensive due to redundant or uninformative data. To address this inefficiency, we introduce DELIFT (Data Efficient Language model Instruction Fine-Tuning), a novel algorithm that systematically optimizes data selection across the three key stages of fine-tuning: (1) instruction tuning, (2) task-specific fine-tuning (e.g., reasoning, question-answering), and (3) continual fine-tuning (e.g., incorporating new data versions). Unlike existing methods that focus on single-stage optimization or rely on computationally intensive gradient calculations, DELIFT operates efficiently across all stages. Central to our approach is a pairwise utility metric that quantifies how beneficial a data sample is for improving the model's responses to other samples, effectively measuring the informational value relative to the model's current capabilities. By leveraging different submodular functions applied to this metric, DELIFT selects diverse and optimal subsets that are useful across all stages of fine-tuning. Experiments across various tasks and model scales demonstrate that DELIFT can reduce the fine-tuning data size by up to 70% without compromising performance, offering significant computational savings and outperforming existing methods in both efficiency and efficacy.",
+      "authors": [
+        "Ishika Agarwal",
+        "Krishnateja Killamsetty",
+        "Lucian Popa",
+        "Marina Danilevksy"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2411.04425",
+      "pdf_url": "https://arxiv.org/pdf/2411.04425v3",
+      "arxiv_id": "2411.04425",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.7938745889697236,
+      "score_parts": {
+        "dense": 0.8926659822463989,
+        "bm25": 0.8089761174060528,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2405.13181",
+      "title": "Comparative Analysis of Different Efficient Fine Tuning Methods of Large Language Models (LLMs) in Low-Resource Setting",
+      "abstract": "In the domain of large language models (LLMs), arXiv:2305.16938 showed that few-shot full-model fine-tuning -- namely Vanilla Fine Tuning (FT) and Pattern-Based Fine Tuning (PBFT) --, and In-Context Learning (ICL) generalize similarly on Out-Of-Domain (OOD) datasets, but vary in terms of task adaptation. However, they both pose challenges, especially in term of memory requirements. In this paper, we further try to push the understanding of different fine-tuning strategies for LLM and aim to bring a myriad of these on the same pedestal for an elaborate comparison with full-model fine-tuning on two diverse datasets. To that end, we conducted a series of experiments, beginning with state-of-the-art methods like vanilla fine-tuning and Pattern-Based Fine-Tuning (PBFT) on pre-trained models across two datasets, COLA and MNLI. We then investigate adaptive fine-tuning and the efficiency of LoRA adapters in a few-shot setting. Finally, we also compare an alternative approach that has gained recent popularity -- context distillation -- with the vanilla FT and PBFT with and without few-shot setup. Our findings suggest that these alternative strategies that we explored can exhibit out-of-domain generalization comparable to that of vanilla FT and PBFT. PBFT under-performs Vanilla FT on out-of-domain (OOD) data, emphasizing the need for effective prompts. Further, our adaptive-fine tuning and LoRA experiments perform comparable or slightly worse than the standard fine-tunings as anticipated, since standard fine-tunings involve tuning the entire model. Finally, our context distillation experiments out-perform the standard fine-tuning methods. These findings underscore that eventually the choice of an appropriate fine-tuning method depends on the available resources (memory, compute, data) and task adaptability.",
+      "authors": [
+        "Krishna Prasad Varadarajan Srinivasan",
+        "Prasanth Gumpena",
+        "Madhusudhana Yattapu",
+        "Vishal H. Brahmbhatt"
+      ],
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2405.13181",
+      "pdf_url": "https://arxiv.org/pdf/2405.13181v1",
+      "arxiv_id": "2405.13181",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.792653978174325,
+      "score_parts": {
+        "dense": 0.8914148211479187,
+        "bm25": 0.8030796081363779,
+        "recency": 0.7071067811865476,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2309.12109",
+      "title": "PEFTT: Parameter-Efficient Fine-Tuning for low-resource Tibetan pre-trained language models",
+      "abstract": "In this era of large language models (LLMs), the traditional training of models has become increasingly unimaginable for regular users and institutions. The exploration of efficient fine-tuning for high-resource languages on these models is an undeniable trend that is gradually gaining popularity. However, there has been very little exploration for various low-resource languages, such as Tibetan. Research in Tibetan NLP is inherently scarce and limited. While there is currently no existing large language model for Tibetan due to its low-resource nature, that day will undoubtedly arrive. Therefore, research on efficient fine-tuning for low-resource language models like Tibetan is highly necessary. Our research can serve as a reference to fill this crucial gap. Efficient fine-tuning strategies for pre-trained language models (PLMs) in Tibetan have seen minimal exploration. We conducted three types of efficient fine-tuning experiments on the publicly available TNCC-title dataset: \"prompt-tuning,\" \"Adapter lightweight fine-tuning,\" and \"prompt-tuning + Adapter fine-tuning.\" The experimental results demonstrate significant improvements using these methods, providing valuable insights for advancing Tibetan language applications in the context of pre-trained models.",
+      "authors": [
+        "Zhou Mingjun",
+        "Daiqing Zhuoma",
+        "Qun Nuo",
+        "Nyima Tashi"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2309.12109",
+      "pdf_url": "https://arxiv.org/pdf/2309.12109v1",
+      "arxiv_id": "2309.12109",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.7911108791828155,
+      "score_parts": {
+        "dense": 0.8493062257766724,
+        "bm25": 1.0,
+        "recency": 0.5946035575013605,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    },
+    {
+      "paper_id": "arxiv:2312.12148",
+      "title": "Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models: A Critical Review and Assessment",
+      "abstract": "With the continuous growth in the number of parameters of transformer-based pretrained language models (PLMs), particularly the emergence of large language models (LLMs) with billions of parameters, many natural language processing (NLP) tasks have demonstrated remarkable success. However, the enormous size and computational demands of these models pose significant challenges for adapting them to specific downstream tasks, especially in environments with limited computational resources. Parameter Efficient Fine-Tuning (PEFT) offers an effective solution by reducing the number of fine-tuning parameters and memory usage while achieving comparable performance to full fine-tuning. The demands for fine-tuning PLMs, especially LLMs, have led to a surge in the development of PEFT methods, as depicted in Fig. 1. In this paper, we present a comprehensive and systematic review of PEFT methods for PLMs. We summarize these PEFT methods, discuss their applications, and outline future directions. Furthermore, we conduct experiments using several representative PEFT methods to better understand their effectiveness in parameter efficiency and memory efficiency. By offering insights into the latest advancements and practical applications, this survey serves as an invaluable resource for researchers and practitioners seeking to navigate the challenges and opportunities presented by PEFT in the context of PLMs.",
+      "authors": [
+        "Lingling Xu",
+        "Haoran Xie",
+        "Si-Zhao Joe Qin",
+        "Xiaohui Tao",
+        "Fu Lee Wang"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2312.12148",
+      "pdf_url": "https://arxiv.org/pdf/2312.12148v1",
+      "arxiv_id": "2312.12148",
+      "venue": null,
+      "source": "arxiv",
+      "score": 0.7906866374967961,
+      "score_parts": {
+        "dense": 0.8720086812973022,
+        "bm25": 0.8812703225597428,
+        "recency": 0.5946035575013605,
+        "influence": 0.0,
+        "llm": 1.0
+      }
+    }
+  ]
+}

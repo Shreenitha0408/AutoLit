@@ -125,3 +125,18 @@ def test_short_name_and_influence():
             mk("Unrelated", "nothing here")]
     s = influence_scores(pool)
     assert s[0] == 1.0 and s[1] == 0.0
+
+
+def test_retry_duration_parsing():
+    from autolit.llm import _duration
+    assert _duration("577ms") == 0.577
+    assert _duration("40.1s") == 40.1
+    assert _duration("12m3.5s") == 723.5
+    assert _duration("1h2m") == 3720
+
+
+def test_evidence_window_keeps_raw_symbols():
+    from autolit.verify import locate_evidence
+    src = "Intro. " * 50 + "The error decreases at a rate of Õ(dL/√n) where n is the sample size. " + "Tail. " * 50
+    ex, (a, b) = locate_evidence("the error decreases at a rate of Õ(dL/√n)", src, radius=100)
+    assert "√n" in ex and ex[a:b].startswith("The error decreases")

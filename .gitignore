@@ -5,3 +5,5 @@ __pycache__/
 runs/*/pdfs/
 .env
 .pytest_cache/
+*.egg-info/
+*.log
