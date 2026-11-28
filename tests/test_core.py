@@ -140,3 +140,13 @@ def test_evidence_window_keeps_raw_symbols():
     src = "Intro. " * 50 + "The error decreases at a rate of Õ(dL/√n) where n is the sample size. " + "Tail. " * 50
     ex, (a, b) = locate_evidence("the error decreases at a rate of Õ(dL/√n)", src, radius=100)
     assert "√n" in ex and ex[a:b].startswith("The error decreases")
+
+
+def test_dotenv_handles_notepad_bom(tmp_path, monkeypatch):
+    import os
+    from autolit.cli import load_dotenv
+    f = tmp_path / ".env"
+    f.write_bytes("\ufeffAUTOLIT_TEST_KEY=abc123\n# comment\nEMPTY=\n".encode("utf-8"))
+    monkeypatch.delenv("AUTOLIT_TEST_KEY", raising=False)
+    load_dotenv(f)
+    assert os.environ["AUTOLIT_TEST_KEY"] == "abc123"

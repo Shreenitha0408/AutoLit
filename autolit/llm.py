@@ -90,6 +90,11 @@ class LLM:
                 # Model produced invalid JSON; retry once more at a slightly higher temperature.
                 payload["temperature"] = min(0.3, payload["temperature"] + 0.1)
                 continue
+            if r.status_code == 401:
+                raise LLMError(
+                    "401 Invalid API key. Put your key in a file named .env (not .env.txt) in the "
+                    "folder you run autolit from, as AUTOLIT_LLM_API_KEY=<key> with no quotes or "
+                    "spaces, or set the environment variable. Provider said: " + r.text[:200])
             if r.status_code != 200:
                 raise LLMError(f"{r.status_code}: {r.text[:500]}")
             body = r.json()
